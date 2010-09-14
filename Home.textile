@@ -1,1 +1,1 @@
-For now, Spark documentation is available on the "Spark homepage":http://nexus.berkeley.edu/spark.
+For now, Spark documentation is available on the "Spark homepage":http://nexus.berkeley.edu/spark/wiki/.
