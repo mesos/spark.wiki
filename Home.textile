@@ -1,1 +1,3 @@
+Spark is a MapReduce-like cluster computing frameworks with support for iterative jobs and interactive use. It is written in "Scala":http://www.scala-lang.org/, a high-level language for the JVM, and supports a clean language-integrated syntax that makes it very easy to program parallel jobs.
+
 For now, Spark documentation is available on the "Spark homepage":http://nexus.berkeley.edu/spark/wiki/.
