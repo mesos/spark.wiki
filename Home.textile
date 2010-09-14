@@ -1,1 +1,3 @@
-Welcome to the spark wiki!
+Welcome to the Spark wiki!
+
+For now, Spark documentation is available on the "Spark homepage":http://nexus.berkeley.edu/spark
