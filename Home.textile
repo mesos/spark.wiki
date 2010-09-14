@@ -2,4 +2,4 @@ Spark is a MapReduce-like cluster computing framework that supports iterative jo
 
 Some example Spark programs are available on "Matei Zaharia's website":http://www.cs.berkeley.edu/~matei/spark/.
 
-For now, Spark documentation is available on the "Spark homepage":http://mesos.berkeley.edu/spark/wiki/.
+For now, Spark documentation is available on the "Spark wiki at Berkeley":http://mesos.berkeley.edu/spark/wiki/.
