@@ -41,7 +41,7 @@ scala> val distData = sc.parallelize(data)
 distData: spark.ParallelArray[Int] = spark.ParallelArray@10d13e3e
 ```
 
-Once created, the distributed dataset (`distData` in this example) can be operated on in parallel. For example, we might call `distData.reduce(_ + _)` to add up the elements of the array. We describe operations on distributed datasets later.
+Once created, the distributed dataset (`distData` here) can be operated on in parallel. For example, we might call `distData.reduce(_ + _)` to add up the elements of the array. We describe operations on distributed datasets later.
 
 One important parameter for parallel collections is the number of *slices* to cut the dataset into. Typically you want 2-4 slices for each CPU in your cluster. Normally, Spark tries to set the number of slices based on your cluster. However, you can also set the number of slices manually by passing it as a second parameter to `parallelize` (e.g. `sc.parallelize(data, 2)`).
 
