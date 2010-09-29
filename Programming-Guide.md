@@ -25,10 +25,25 @@ If you are using the Spark interpreter, it creates a `SparkContext` for you (as 
 
 # Distributed Datasets
 
-Spark revolves around the concept of a distributed dataset, which is an object on which `map`, `filter`, `reduce`, `foreach` and other functions can be called in parallel. There are currently two types of distributed datasets: ParallelCollections, which take an existing Scala collection and run functions on it in parallel, and HdfsFiles, which run functions on each record of a file in HDFS. Both types of datasets can be operated upon by the same set of methods. Note that all distributed datasets in Spark are subclasses of `RDD` ("resilient distributed dataset"), and are parametrized by the type of the elements (for example, `RDD[Int]` is a distributed dataset containing integers).
+Spark revolves around the concept of a distributed dataset, which is an object on which `map`, `filter`, `reduce`, `foreach` and other functions can be called in parallel. There are currently two types of distributed datasets: ParallelCollections, which take an existing Scala collection and run functions on it in parallel, and HdfsFiles, which run functions on each record of a file in HDFS. Both types of datasets can be operated upon by the same set of methods.
+
+Note that all distributed datasets in Spark are subclasses of `RDD` ("resilient distributed dataset"), and are parametrized by the type of the elements (for example, `RDD[Int]` is a distributed dataset containing integers).
 
 ## Parallel Collections
 
+Parallel collections are created by calling `SparkContext`'s `parallelize` method on an existing Scala collection (a `Seq` object). The elements of the collection are copied to form a distributed dataset that can be operated on in parallel. For example, here is some interpreter output showing how to create a parallel collection from an array:
+
+```text
+scala> val data = Array(1, 2, 3, 4, 5)
+data: Array[Int] = Array(1, 2, 3, 4, 5)
+
+scala> val distData = sc.parallelize(data)
+distData: spark.ParallelArray[Int] = spark.ParallelArray@10d13e3e
+```
+
+Once created, the distributed dataset (`distData` in this example) can be operated on in parallel. For example, we might call `distData.reduce(_ + _)` to add up the elements of the array. We describe operations on distributed datasets later.
+
+One important parameter for parallel collections is the number of *slices* to cut the dataset into. Typically you want 2-4 slices for each CPU in your cluster. Normally, Spark tries to set the number of slices based on your cluster. However, you can also set the number of slices manually by passing it as a second parameter to `parallelize` (e.g. `sc.parallelize(data, 2)`).
 
 ## HDFS Files
 
