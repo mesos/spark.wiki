@@ -5,7 +5,7 @@ A second abstraction in Spark is *shared variables* that can be used in parallel
 * Broadcast variables: If a large read-only object is used in multiple tasks or multiple parallel operations, it can be "broadcast" so that it does not need to be shipped separately with each task. Each node will only fetch the broadcast variable once.
 * Accumulators: These are variables that are only "added" to through an associative operation inside parallel operations. They are useful for implementing counters and sums.
 
-This guide shows each of these concepts and walk through some example programs. The guide assumes that some familiarity with Scala, especially with the syntax for closures. Note that Spark can also be run interactively through a modified Scala interpreter (`spark-shell`). The easiest way to learn it might be to follow along and try some of the examples!
+This guide shows each of these concepts and walk through some example programs. The guide assumes that some familiarity with Scala, especially with the syntax for closures. Note that Spark can also be run interactively through the `spark-shell` interpreter. The easiest way to learn it might be to follow along and try some of the examples!
 
 # Initializing Spark
 
