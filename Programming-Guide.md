@@ -47,7 +47,7 @@ One important parameter for parallel collections is the number of *slices* to cu
 
 ## HDFS Files
 
-Spark can create distributed datasets from any file stored in the Hadoop distributed file system (HDFS) or other file systems supported by Hadoop (including your local file system, [[Amazon S3|http://wiki.apache.org/hadoop/AmazonS3], KFS, etc). Right now, only text files are supported, where Spark treats each line of the file as a dataset element. However, we plan to add support for arbitrary Hadoop InputFormats.
+Spark can create distributed datasets from any file stored in the Hadoop distributed file system (HDFS) or other file systems supported by Hadoop (including your local file system, [[Amazon S3|http://wiki.apache.org/hadoop/AmazonS3]], KFS, etc). Right now, only text files are supported, where Spark treats each line of the file as a dataset element. However, we plan to add support for arbitrary Hadoop InputFormats.
 
 Text file datasets are represented by the `HdfsTextFile` class, and can be created using `SparkContext`'s `textFile` method. This method takes an URI for the file (either a local path on the machine, or a `hdfs://`, `s3n://`, `kfs://`, etc URI) and returns a `HdfsTextFile`. Here is an example in the interpreter:
 
