@@ -27,8 +27,6 @@ If you are using the Spark interpreter, it creates a `SparkContext` for you (as 
 
 Spark revolves around the concept of a distributed dataset, which is an object on which `map`, `filter`, `reduce`, `foreach` and other functions can be called in parallel. There are currently two types of distributed datasets: ParallelCollections, which take an existing Scala collection and run functions on it in parallel, and HdfsFiles, which run functions on each record of a file in HDFS (or other file systems supported by Hadoop). Both types of datasets can be operated upon by the same set of methods.
 
-Note that all distributed datasets in Spark are subclasses of `RDD` ("resilient distributed dataset"), and are parametrized by the type of the elements (for example, `RDD[Int]` is a distributed dataset containing integers).
-
 ## Parallel Collections
 
 Parallel collections are created by calling `SparkContext`'s `parallelize` method on an existing Scala collection (a `Seq` object). The elements of the collection are copied to form a distributed dataset that can be operated on in parallel. For example, here is some interpreter output showing how to create a parallel collection from an array:
