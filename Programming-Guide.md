@@ -54,7 +54,7 @@ Text file datasets are represented by the `HdfsTextFile` class, and can be creat
 ```text
 scala> val distFile = sc.textFile("data.txt")
 distFile: spark.HdfsTextFile = spark.HdfsTextFile@1d4cee08
-````
+```
 
 Once created, `distFile` can be acted on by dataset operations. For example, we can add up the sizes of all the lines using the `map` and `reduce` operations as follows: `distFile.map(_.size).reduce(_ + _)`.
 
