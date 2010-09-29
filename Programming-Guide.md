@@ -47,7 +47,7 @@ One important parameter for parallel collections is the number of *slices* to cu
 
 Spark can create distributed datasets from any file stored in the Hadoop distributed file system (HDFS) or other file systems supported by Hadoop (including your local file system, [[Amazon S3|http://wiki.apache.org/hadoop/AmazonS3]], KFS, etc). Right now, only text files are supported, where Spark treats each line of the file as a dataset element. However, we plan to add support for arbitrary Hadoop InputFormats.
 
-Text file datasets are represented by the `HdfsTextFile` class, and can be created using `SparkContext`'s `textFile` method. This method takes an URI for the file (either a local path on the machine, or a `hdfs://`, `s3n://`, `kfs://`, etc URI) and returns a `HdfsTextFile`. Here is an example in the interpreter:
+Text file datasets are represented by the `HdfsTextFile` class, and can be created using `SparkContext`'s `textFile` method. This method takes an URI for the file (either a local path on the machine, or a `hdfs://`, `s3n://`, `kfs://`, etc URI). Here is an example invocation:
 
 ```text
 scala> val distFile = sc.textFile("data.txt")
@@ -59,6 +59,10 @@ Once created, `distFile` can be acted on by dataset operations. For example, we 
 The `textFile` method also takes an optional second argument for controlling the number of slices of the file. By default, Spark creates one slice for each block of the file (blocks being 64MB by default in HDFS), but you can also ask for a higher number of slices by passing a larger value. Note that you cannot have fewer slices than blocks.
 
 ## Operations on Distributed Datasets
+
+Distributed datasets support two types of operations: *transformations*, which create a new dataset from an existing one, and *actions*, which return a value to the driver program after running a computation on the dataset. For example, `map` is a transformation that passes each dataset element through a function and returns a new distributed dataset representing the results. On the other hand, `reduce` is an action that aggregates all the elements of the dataset using some function and returns the final result to the driver program.
+
+All transformations in Spark are lazy, in that they do not compute their results right away. Instead, they merely remember the transformations applied to some base dataset (e.g. a file). The transformations are only computed when an action requires a result to be returned to the driver program. This design enables Spark to run more efficiently -- for example, we can realize that a dataset created through `map` will be used in a `reduce` and return only the  result of the `reduce` (which is small) to the driver program, rather than all the map results (which are potentially very large).
 
 # Shared Variables
 
