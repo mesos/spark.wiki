@@ -5,7 +5,7 @@ A second abstraction in Spark is *shared variables* that can be used in parallel
 * Broadcast variables: If a large read-only object is used in multiple tasks or multiple parallel operations, it can be "broadcast" so that it does not need to be shipped separately with each task. Each node will only fetch the broadcast variable once.
 * Accumulators: These are variables that are only "added" to through an associative operation inside parallel operations. They are useful for implementing counters and sums.
 
-This guide shows each of these concepts and walk through some example programs. The guide assumes that some familiarity with Scala, especially with the syntax for closures. Note that Spark can also be run interactively through the `spark-shell` interpreter. The easiest way to learn it might be to follow along and try some of the examples!
+This guide shows each of these concepts and walks through some example programs. The guide assumes that some familiarity with Scala, especially with the syntax for [[closures|http://www.scala-lang.org/node/133]]. Note that Spark can also be run interactively through the `spark-shell` interpreter. The easiest way to learn it might be to follow along and try some of the examples!
 
 # Initializing Spark
 
@@ -19,3 +19,37 @@ The master name can in one of three formats:
 <tr><td> local[K] </td><td> Run Spark locally with K worker threads (which should be set to the number of cores on your machine). </td></tr>
 <tr><td> 1@HOST:PORT </td><td> Connect Spark to the given Mesos master to run on a cluster. The host parameter is the hostname of the Mesos master. The port must be whichever one the master is configured to use, which is 5050 by default. The "1@" is always required (it's a process ID internal to Mesos). </td></tr>
 </table>
+
+If you are using the Spark interpreter, it creates a `SparkContext` for you (as a variable named `sc`), and it defaults to ''local'' as the master. You can make it use a different master by setting the `MASTER` environment variable before running `spark-shell`.
+
+
+# Distributed Datasets
+
+Spark revolves around the concept of a distributed dataset, which is an object on which `map`, `filter`, `reduce`, `foreach` and other functions can be called in parallel. There are currently two types of distributed datasets: ParallelCollections, which take an existing Scala collection and run functions on it in parallel, and HdfsFiles, which run functions on each record of a file in HDFS. Both types of datasets can be operated upon by the same set of methods. Note that all distributed datasets in Spark are subclasses of `RDD` ("resilient distributed dataset"), and are parametrized by the type of the elements (for example, `RDD[Int]` is a distributed dataset containing integers).
+
+## Parallel Collections
+
+
+## HDFS Files
+
+## Operations on Distributed Datasets
+
+# Shared Variables
+
+TODO: Still writing this section...
+
+## Broadcast Variables
+
+TODO
+
+## Accumulators
+
+Updates to these variables will propagate to the master, but the workers are not guaranteed to have a consistent view of the variables while operations are running. 
+
+Accumulators of type Int, Double, and Vector are natively supported, and programmers can add support for new types.
+
+# Other Resources
+
+Several sample jobs are included with Spark in ''src/examples''. Some of them have both Spark versions and local (serial) versions, allowing you to see what had to be changed to make the program run in parallel.
+
+For information on the programming model, Matei's website contains an [[http://www.cs.berkeley.edu/~matei/spark/|overview]] explaining the Pi and logistic regression sample jobs and an (outdated) [[http://www.cs.berkeley.edu/~matei/spark/cheatsheet|cheatsheet]] listing various common operations.
