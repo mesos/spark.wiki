@@ -5,7 +5,7 @@ A second abstraction in Spark is *shared variables* that can be used in parallel
 * Broadcast variables: If a large read-only object is used in multiple tasks or multiple parallel operations, it can be "broadcast" so that it does not need to be shipped separately with each task. Each node will only fetch the broadcast variable once.
 * Accumulators: These are variables that are only "added" to through an associative operation inside parallel operations. They are useful for implementing counters and sums.
 
-This guide shows each of these concepts and walks through some example programs. The guide assumes that some familiarity with Scala, especially with the syntax for [[closures|http://www.scala-lang.org/node/133]]. Note that Spark can also be run interactively through the `spark-shell` interpreter. The easiest way to learn it might be to follow along and try some of the examples!
+This guide shows each of these concepts and walks through some sample programs. It assumes some familiarity with Scala, especially with the syntax for [[closures|http://www.scala-lang.org/node/133]]. Note that Spark can be run interactively through the `spark-shell` interpreter. You might want to do that to follow along!
 
 # Initializing Spark
 
@@ -62,7 +62,9 @@ The `textFile` method also takes an optional second argument for controlling the
 
 Distributed datasets support two types of operations: *transformations*, which create a new dataset from an existing one, and *actions*, which return a value to the driver program after running a computation on the dataset. For example, `map` is a transformation that passes each dataset element through a function and returns a new distributed dataset representing the results. On the other hand, `reduce` is an action that aggregates all the elements of the dataset using some function and returns the final result to the driver program.
 
-All transformations in Spark are lazy, in that they do not compute their results right away. Instead, they merely remember the transformations applied to some base dataset (e.g. a file). The transformations are only computed when an action requires a result to be returned to the driver program. This design enables Spark to run more efficiently -- for example, we can realize that a dataset created through `map` will be used in a `reduce` and return only the  result of the `reduce` (which is small) to the driver program, rather than all the map results (which are potentially very large).
+All transformations in Spark are lazy, in that they do not compute their results right away. Instead, they merely remember the transformations applied to some base dataset (e.g. a file). The transformations are only computed when an action requires a result to be returned to the driver program. This design enables Spark to run more efficiently -- for example, we can realize that a dataset created through `map` will be used in a `reduce` and return only the  result of the `reduce` (which is small) to the driver, rather than all the map results (which are potentially huge).
+
+One important transformation that sets Spark apart from other frameworks is *caching*. When you cache a distributed dataset, each node stores any slices of it that computed in memory for use in future actions on that dataset or on datasets derived from it. This allows future actions on those datasets to be much faster -- often 10x faster than working with on-disk data. Caching is a key ingredient of building iterative algorithms on Spark. It is also useful for interactive use from the interpreter, for loading a dataset of interest into memory and then querying it repeatedly. Note that caching is only an optimization -- your program will still work if there is not enough memory in the cluster to cache all the data.
 
 # Shared Variables
 
