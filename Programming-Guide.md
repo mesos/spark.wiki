@@ -25,7 +25,7 @@ If you are using the Spark interpreter, it creates a `SparkContext` for you (as 
 
 # Distributed Datasets
 
-Spark revolves around the concept of a distributed dataset, which is an object on which `map`, `filter`, `reduce`, `foreach` and other functions can be called in parallel. There are currently two types of distributed datasets: ParallelCollections, which take an existing Scala collection and run functions on it in parallel, and HdfsFiles, which run functions on each record of a file in HDFS. Both types of datasets can be operated upon by the same set of methods.
+Spark revolves around the concept of a distributed dataset, which is an object on which `map`, `filter`, `reduce`, `foreach` and other functions can be called in parallel. There are currently two types of distributed datasets: ParallelCollections, which take an existing Scala collection and run functions on it in parallel, and HdfsFiles, which run functions on each record of a file in HDFS (or other file systems supported by Hadoop). Both types of datasets can be operated upon by the same set of methods.
 
 Note that all distributed datasets in Spark are subclasses of `RDD` ("resilient distributed dataset"), and are parametrized by the type of the elements (for example, `RDD[Int]` is a distributed dataset containing integers).
 
@@ -41,11 +41,24 @@ scala> val distData = sc.parallelize(data)
 distData: spark.ParallelArray[Int] = spark.ParallelArray@10d13e3e
 ```
 
-Once created, the distributed dataset (`distData` here) can be operated on in parallel. For example, we might call `distData.reduce(_ + _)` to add up the elements of the array. We describe operations on distributed datasets later.
+Once created, the distributed dataset (`distData` here) can be operated on in parallel. For example, we might call `distData.reduce(_ + _)` to add up the elements of the array. We describe operations on distributed datasets later on.
 
-One important parameter for parallel collections is the number of *slices* to cut the dataset into. Typically you want 2-4 slices for each CPU in your cluster. Normally, Spark tries to set the number of slices based on your cluster. However, you can also set the number of slices manually by passing it as a second parameter to `parallelize` (e.g. `sc.parallelize(data, 2)`).
+One important parameter for parallel collections is the number of *slices* to cut the dataset into. Spark will run one task for each slice of the cluster. Typically you want 2-4 slices for each CPU in your cluster. Normally, Spark tries to set the number of slices automatically based on your cluster. However, you can also set it manually by passing it as a second parameter to `parallelize` (e.g. `sc.parallelize(data, 2)`).
 
 ## HDFS Files
+
+Spark can create distributed datasets from any file stored in the Hadoop distributed file system (HDFS) or other file systems supported by Hadoop (including your local file system, [[Amazon S3|http://wiki.apache.org/hadoop/AmazonS3], KFS, etc). Right now, only text files are supported, where Spark treats each line of the file as a dataset element. However, we plan to add support for arbitrary Hadoop InputFormats.
+
+Text file datasets are represented by the `HdfsTextFile` class, and can be created using `SparkContext`'s `textFile` method. This method takes an URI for the file (either a local path on the machine, or a `hdfs://`, `s3n://`, `kfs://`, etc URI) and returns a `HdfsTextFile`. Here is an example in the interpreter:
+
+```text
+scala> val distFile = sc.textFile("data.txt")
+distFile: spark.HdfsTextFile = spark.HdfsTextFile@1d4cee08
+````
+
+Once created, `distFile` can be acted on by dataset operations. For example, we can add up the sizes of all the lines using the `map` and `reduce` operations as follows: `distFile.map(_.size).reduce(_ + _)`.
+
+The `textFile` method also takes an optional second argument for controlling the number of slices of the file. By default, Spark creates one slice for each block of the file (blocks being 64MB by default in HDFS), but you can also ask for a higher number of slices by passing a larger value. Note that you cannot have fewer slices than blocks.
 
 ## Operations on Distributed Datasets
 
