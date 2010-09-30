@@ -62,7 +62,7 @@ The `textFile` method also takes an optional second argument for controlling the
 
 Distributed datasets support two types of operations: *transformations*, which create a new dataset from an existing one, and *actions*, which return a value to the driver program after running a computation on the dataset. For example, `map` is a transformation that passes each dataset element through a function and returns a new distributed dataset representing the results. On the other hand, `reduce` is an action that aggregates all the elements of the dataset using some function and returns the final result to the driver program.
 
-All transformations in Spark are <i>lazy</i>, in that they do not compute their results right away. Instead, they just remember the transformations applied to some base dataset (e.g. a file). The transformations are only computed when an action requires a result to be returned to the driver program. This design enables Spark to run more efficiently -- for example, we can realize that a dataset created through `map` will be used in a `reduce` and return only the result of the `reduce` to the driver, rather than the much larger mapped dataset.
+All transformations in Spark are <i>lazy</i>, in that they do not compute their results right away. Instead, they just remember the transformations applied to some base dataset (e.g. a file). The transformations are only computed when an action requires a result to be returned to the driver program. This design enables Spark to run more efficiently -- for example, we can realize that a dataset created through `map` will be used in a `reduce` and return only the result of the `reduce` to the driver, rather than the larger mapped dataset.
 
 One important transformation that sets Spark apart from other systems is *caching*. When you cache a distributed dataset, each node stores any slices of it that it computes in memory and reuses them in other actions on that dataset (or datasets derived from it). This allows future actions to be much faster (often by about 10x). Caching is a key tool for building iterative algorithms with Spark and for interactive use from the interpreter.
 
@@ -81,20 +81,33 @@ The following tables list the transformations and actions currently supported:
 ### Actions
 <table>
 <tr><th>Action</th><th>Meaning</th></tr>
-<tr><td> reduce(<i>func</i>) </td><td> Aggregate the elements of the dataset using a function <i>func</i> (which takes two arguments and returns one). The function should be associative so that it executes correctly in parallel. </td></tr>
+<tr><td> reduce(<i>func</i>) </td><td> Aggregate the elements of the dataset using a function <i>func</i> (which takes two arguments and returns one). The function should be associative so that it can be computed correctly in parallel. </td></tr>
 <tr><td> collect() </td><td> Return all the elements of the dataset as an array at the driver program. This is usually useful after a filter or other operation that returns a sufficiently small subset of the data. </td></tr>
 <tr><td> count() </td><td> Return the number of elements in the dataset. </td></tr>
 <tr><td> take(<i>n</i>) </td><td> Return an array with the first <i>n</i> elements of the dataset. Note that this is currently not executed in parallel. Instead, the driver program computes all the elements. </td></tr>
 <tr><td> first() </td><td> Return the first element of the dataset (similar to take(1)). </td></tr>
+<tr><td> foreach(<i>func</i>) </td><td> Run a function <i>func</i> on each element of the dataset. This is usually done for side effects such as updating an accumulator variable (see below) or interacting with external storage systems. </td></tr>
 </table>
 
 # Shared Variables
 
-TODO: Still writing this section...
+Normally, when a function passed to a Spark operation (such as `map` or `reduce`) is executed on a remote cluster node, it works on separate copies of all the variables used in the function. These variables are copied to each machine, and no updates to the variables on the remote machine are propagated back to the driver program. Supporting general, read-write shared variables across tasks would be inefficient. However, Spark does provide two limited types of *shared variables* for two common usage patterns.
 
 ## Broadcast Variables
 
-TODO
+Broadcast variables allow the programmer to keep a read-only variable cached on each machine rather than shipping a copy of it with tasks. They can be used, for example, to give every node a copy of a large input dataset in an efficient manner. Spark also attempts to distribute broadcast variables using efficient broadcast algorithms to reduce communication cost.
+
+Broadcast variables are created by calling `SparkContext.broadcast` on a value `v` of any type. The broadcast variable is a wrapper around `v`, and its value can be accessed by calling the `value` method. The interpreter session below shows this:
+
+```text
+scala> val broadcastVar = sc.broadcast(Array(1, 2, 3))
+broadcastVar: spark.Broadcast[Array[Int]] = spark.Broadcast(b5c40191-a864-4c7d-b9bf-d87e1a4e787c)
+
+scala> broadcastVar.value
+res0: Array[Int] = Array(1, 2, 3)
+```
+
+After the broadcast variable is created, it should be used instead of the value `v` in any functions run on the cluster so that `v` is not shipped to the nodes more than once. In addition, he object `v` should not be modified after it is broadcast in order to keep the value read-only and ensure that it is the same on all nodes (e.g. if the variable is shipped to a new node later).
 
 ## Accumulators
 
