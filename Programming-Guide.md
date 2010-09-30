@@ -68,6 +68,7 @@ One important transformation that sets Spark apart from other frameworks is *cac
 
 The following tables list the transformations and actions currently supported:
 
+### Transformations
 <table>
 <tr><th>Transformation</th><th>Meaning</th></tr>
 <tr><td> map(<i>func</i>) </td><td> Return a new distributed dataset formed by passing each element of the source through a function <i>func</i>. </td></tr>
@@ -77,6 +78,7 @@ The following tables list the transformations and actions currently supported:
 <tr><td> cache() </td><td> Return a cached dataset, where slices will be stored in memory on cluster nodes after being computed, making subsequent uses of the dataset faster. </td></tr>
 </table>
 
+### Actions
 <table>
 <tr><th>Action</th><th>Meaning</th></tr>
 <tr><td> reduce(<i>func</i>) </td><td> Aggregate the elements of the dataset using a function <i>func</i> (which takes two arguments and returns one). The function should be associative so that it executes correctly in parallel. </td></tr>
