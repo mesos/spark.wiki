@@ -64,7 +64,7 @@ Distributed datasets support two types of operations: *transformations*, which c
 
 All transformations in Spark are <i>lazy</i>, in that they do not compute their results right away. Instead, they just remember the transformations applied to some base dataset (e.g. a file). The transformations are only computed when an action requires a result to be returned to the driver program. This design enables Spark to run more efficiently -- for example, we can realize that a dataset created through `map` will be used in a `reduce` and return only the result of the `reduce` to the driver, rather than the much larger mapped dataset.
 
-One important transformation that sets Spark apart from other frameworks is *caching*. When you cache a distributed dataset, each node stores any slices of it that computed in memory for use in future actions on that dataset or on datasets derived from it. This allows future actions on those datasets to be much faster -- often 10x faster than working with on-disk data. Caching is a key tool for building iterative algorithms with Spark. It is also useful for loading a dataset of interest into memory and then querying it repeatedly in the interpreter.
+One important transformation that sets Spark apart from other frameworks is *caching*. When you cache a distributed dataset, each node stores any slices of it that it computes in memory and reuses them in other operations on that dataset (or datasets derived from it). This allows future actions to be much faster -- often about 10x faster. Caching is a key tool for building iterative algorithms with Spark. It is also useful in the interpreter, for loading a dataset of interest into memory and then querying it repeatedly.
 
 The following tables list the transformations and actions currently supported:
 
@@ -104,6 +104,4 @@ Accumulators of type Int, Double, and Vector are natively supported, and program
 
 # Other Resources
 
-Several sample jobs are included with Spark in ''src/examples''. Some of them have both Spark versions and local (serial) versions, allowing you to see what had to be changed to make the program run in parallel.
-
-For information on the programming model, Matei's website contains an [[http://www.cs.berkeley.edu/~matei/spark/|overview]] explaining the Pi and logistic regression sample jobs and an (outdated) [[http://www.cs.berkeley.edu/~matei/spark/cheatsheet|cheatsheet]] listing various common operations.
+Several sample jobs are included with Spark in `src/examples`. Some of them have both Spark versions and local (non-parallel) versions, allowing you to see what had to be changed to make the program run on a cluster. You can run them using by passing the class name to the `run` script included in Spark -- for example, `./run SparkPi`. Each example program prints usage help when run without any arguments.
