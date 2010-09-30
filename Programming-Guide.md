@@ -22,7 +22,7 @@ If you are using the Spark interpreter, it creates a `SparkContext` for you (as 
 
 # Distributed Datasets
 
-Spark revolves around the concept of a distributed dataset, which is an object on which `map`, `filter`, `reduce`, `foreach` and other functions can be called in parallel. There are currently two types of distributed datasets: ParallelCollections, which take an existing Scala collection and run functions on it in parallel, and HdfsFiles, which run functions on each record of a file in HDFS (or other file systems supported by Hadoop). Both types of datasets can be operated upon by the same set of methods.
+Spark revolves around the concept of a distributed dataset, which is an object on which `map`, `filter`, `reduce`, `foreach` and other functions can be called in parallel. There are currently two types of distributed datasets: *parallel collections*, which take an existing Scala collection and run functions on it in parallel, and *Hadoop files*, which run functions on each record of a file in Hadoop distributed file system (or other file systems supported by Hadoop). Both types of datasets can be operated upon by the same set of methods.
 
 ## Parallel Collections
 
@@ -40,7 +40,7 @@ Once created, the distributed dataset (`distData` here) can be operated on in pa
 
 One important parameter for parallel collections is the number of *slices* to cut the dataset into. Spark will run one task for each slice of the cluster. Typically you want 2-4 slices for each CPU in your cluster. Normally, Spark tries to set the number of slices automatically based on your cluster. However, you can also set it manually by passing it as a second parameter to `parallelize` (e.g. `sc.parallelize(data, 2)`).
 
-## HDFS Files
+## Hadoop Files
 
 Spark can create distributed datasets from any file stored in the Hadoop distributed file system (HDFS) or other file systems supported by Hadoop (including your local file system, [[Amazon S3|http://wiki.apache.org/hadoop/AmazonS3]], KFS, etc). Right now, only text files are supported, where Spark treats each line of the file as a dataset element. However, we plan to add support for arbitrary Hadoop InputFormats.
 
