@@ -1,7 +1,5 @@
-Spark is a MapReduce-like cluster computing framework that supports iterative jobs and interactive use from an interpreter. It is written in "Scala":http://www.scala-lang.org/, a high-level language for the JVM, and supports a clean language-integrated syntax that makes it very easy to program parallel jobs. It runs on top of the "Mesos":http://www.github.com/mesos/mesos cluster manager.
+Spark is a cluster computing framework that supports iterative jobs and interactive use from an interpreter using a MapReduce-like programing model. It is written in [[Scala|http://www.scala-lang.org]], a high-level language for the JVM, and supports a clean language-integrated syntax that makes it easy to writes parallel jobs. It runs on top of the [[Mesos|http://www.github.com/mesos/mesos]] cluster manager.
 
-Some example Spark programs are available on "Matei Zaharia's website":http://www.cs.berkeley.edu/~matei/spark/.
+For now, Spark documentation is available on the "Spark wiki at Berkeley":http://mesos.berkeley.edu/spark/wiki/ and on the [[programming guide]] on this site.
 
-For now, Spark documentation is available on the "Spark wiki at Berkeley":http://mesos.berkeley.edu/spark/wiki/.
-
-_*Please note that Spark is still in alpha. The current version is only intended for early testing.*_
+*Please note that Spark is still in alpha. The current version is only intended for early testing.*
