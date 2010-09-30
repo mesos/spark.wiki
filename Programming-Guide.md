@@ -91,13 +91,13 @@ The following tables list the transformations and actions currently supported:
 
 # Shared Variables
 
-Normally, when a function passed to a Spark operation (such as `map` or `reduce`) is executed on a remote cluster node, it works on separate copies of all the variables used in the function. These variables are copied to each machine, and no updates to the variables on the remote machine are propagated back to the driver program. Supporting general, read-write shared variables across tasks would be inefficient. However, Spark does provide two limited types of *shared variables* for two common usage patterns.
+Normally, when a function passed to a Spark operation (such as `map` or `reduce`) is executed on a remote cluster node, it works on separate copies of all the variables used in the function. These variables are copied to each machine, and no updates to the variables on the remote machine are propagated back to the driver program. Supporting general, read-write shared variables across tasks would be inefficient. However, Spark does provide two limited types of *shared variables* for two common usage patterns: broadcast variables and accumulators.
 
 ## Broadcast Variables
 
 Broadcast variables allow the programmer to keep a read-only variable cached on each machine rather than shipping a copy of it with tasks. They can be used, for example, to give every node a copy of a large input dataset in an efficient manner. Spark also attempts to distribute broadcast variables using efficient broadcast algorithms to reduce communication cost.
 
-Broadcast variables are created by calling `SparkContext.broadcast` on a value `v` of any type. The broadcast variable is a wrapper around `v`, and its value can be accessed by calling the `value` method. The interpreter session below shows this:
+Broadcast variables are created from a variable `v` by calling `SparkContext.broadcast(v)`. The broadcast variable is a wrapper around `v`, and its value can be accessed by calling the `value` method. The interpreter session below shows this:
 
 ```text
 scala> val broadcastVar = sc.broadcast(Array(1, 2, 3))
@@ -111,10 +111,25 @@ After the broadcast variable is created, it should be used instead of the value 
 
 ## Accumulators
 
-Updates to these variables will propagate to the master, but the workers are not guaranteed to have a consistent view of the variables while operations are running. 
+Accumulators are variables that are only "added" to through an associative operation and can therefore be efficiently supported in parallel. They can be used to implement counters (as in MapReduce) or sums. Spark natively supports accumulators of type Int and Double, and programmers can add support for new types.
 
-Accumulators of type Int, Double, and Vector are natively supported, and programmers can add support for new types.
+An accumulator is created from an initial value `v` by calling `SparkContext.accumulator(v)`. Tasks running on all nodes can then add to it using the `+=` operator. However, they cannot read its value. Only the driver program can read the value of the accumulator, by calling the `value` method on it.
 
-# Other Resources
+The interpreter session below shows an accumulator being used to add up the elements of an array:
+```text
+scala> val accum = sc.accumulator(0)
+accum: spark.Accumulator[Int] = 0
 
-Several sample jobs are included with Spark in `src/examples`. Some of them have both Spark versions and local (non-parallel) versions, allowing you to see what had to be changed to make the program run on a cluster. You can run them using by passing the class name to the `run` script included in Spark -- for example, `./run SparkPi`. Each example program prints usage help when run without any arguments.
+scala> sc.parallelize(Array(1, 2, 3, 4)).foreach(x => accum += x)
+...
+10/09/29 18:41:08 INFO SparkContext: Tasks finished in 0.317106 s
+
+scala> accum.value
+res2: Int = 10
+```
+
+# Where to Go from Here
+
+Several example jobs that use Spark are included in `src/examples`. Some of them have both Spark versions and local (non-parallel) versions, allowing you to see what had to be changed to make the program run on a cluster. You can run them using by passing the class name to the `run` script included in Spark -- for example, `./run SparkPi`. Each example program prints usage help when run without any arguments.
+
+Two of the sample applications -- computing \[ \pi \] and logistic regression -- are also described on [[Matei Zaharia's website|http://www.cs.berkeley.edu/~matei/spark/]].
