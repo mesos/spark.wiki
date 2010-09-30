@@ -73,8 +73,8 @@ The following tables list the transformations and actions currently supported:
 <tr><th>Transformation</th><th>Meaning</th></tr>
 <tr><td> map(<i>func</i>) </td><td> Return a new distributed dataset formed by passing each element of the source through a function <i>func</i>. </td></tr>
 <tr><td> filter(<i>func</i>) </td><td> Return a new dataset formed by selecting those elements of the source on which </i>func</i> returns true. </td></tr>
-<tr><td> union(otherDataset) </td><td> Return a new dataset that contains the union of the elements in the source dataset and the argument. </td></tr>
 <tr><td> sample(<i>withReplacement</i>, <i>frac</i>, <i>seed</i>) </td><td> Sample a fraction <i>frac</i> of the data, with or without replacement, using a given random number seed. </td></tr>
+<tr><td> union(otherDataset) </td><td> Return a new dataset that contains the union of the elements in the source dataset and the argument. </td></tr>
 <tr><td> cache() </td><td> Return a cached dataset, where slices will be stored in memory on cluster nodes after being computed, making subsequent uses of the dataset faster. </td></tr>
 </table>
 
