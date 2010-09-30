@@ -22,7 +22,7 @@ If you are using the Spark interpreter, it creates a `SparkContext` for you (as 
 
 # Distributed Datasets
 
-Spark revolves around the concept of a distributed dataset, which is an object on which `map`, `filter`, `reduce`, `foreach` and other functions can be called in parallel. There are currently two types of distributed datasets: *parallel collections*, which take an existing Scala collection and run functions on it in parallel, and *Hadoop files*, which run functions on each record of a file in Hadoop distributed file system (or other file systems supported by Hadoop). Both types of datasets can be operated upon by the same set of methods.
+Spark revolves around the concept of a distributed dataset, which is a collection of elements on which various operations can be executed in parallel. There are currently two types of distributed datasets: *parallel collections*, which take an existing Scala collection and run functions on it in parallel, and *Hadoop files*, which run functions on each record of a file in Hadoop distributed file system (or other file systems supported by Hadoop). Both types of datasets can be operated upon by the same set of methods.
 
 ## Parallel Collections
 
