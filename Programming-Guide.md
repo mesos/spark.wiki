@@ -64,7 +64,17 @@ Distributed datasets support two types of operations: *transformations*, which c
 
 All transformations in Spark are lazy, in that they do not compute their results right away. Instead, they merely remember the transformations applied to some base dataset (e.g. a file). The transformations are only computed when an action requires a result to be returned to the driver program. This design enables Spark to run more efficiently -- for example, we can realize that a dataset created through `map` will be used in a `reduce` and return only the  result of the `reduce` (which is small) to the driver, rather than all the map results (which are potentially huge).
 
-One important transformation that sets Spark apart from other frameworks is *caching*. When you cache a distributed dataset, each node stores any slices of it that computed in memory for use in future actions on that dataset or on datasets derived from it. This allows future actions on those datasets to be much faster -- often 10x faster than working with on-disk data. Caching is a key ingredient of building iterative algorithms on Spark. It is also useful for interactive use from the interpreter, for loading a dataset of interest into memory and then querying it repeatedly. Note that caching is only an optimization -- your program will still work if there is not enough memory in the cluster to cache all the data.
+One important transformation that sets Spark apart from other frameworks is *caching*. When you cache a distributed dataset, each node stores any slices of it that computed in memory for use in future actions on that dataset or on datasets derived from it. This allows future actions on those datasets to be much faster -- often 10x faster than working with on-disk data. Caching is a key ingredient of building iterative algorithms on Spark. It is also useful for interactive use from the interpreter, for loading a dataset of interest into memory and then querying it repeatedly.
+
+The following tables list the transformations and actions currently supported:
+
+<table>
+<tr><th>Transformation</th><th>Meaning</th></tr>
+<tr><td> map(<i>func</i>) </td><td> Return a new distributed dataset formed by passing each element of the source through a function <i>func</i>. </td></tr>
+<tr><td> filter(<i>func</i>) </td><td> Return a new dataset formed by selecting those elements of the source on which </i>func</i> returns true. </td></tr>
+<tr><td> sample(<i>withReplacement</i>, <i>frac</i>, <i>seed</i>) </td><td> Sample a fraction <i>frac</i> of the data, with or without replacement, using a given random number generator seed. </td></tr>
+<tr><td> cache </td><td> Return a cached dataset, where slices will be stored in memory on cluster nodes after being computed, making subsequent uses of the dataset faster. </td></tr>
+</table>
 
 # Shared Variables
 
