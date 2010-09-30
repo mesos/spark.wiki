@@ -64,7 +64,7 @@ Distributed datasets support two types of operations: *transformations*, which c
 
 All transformations in Spark are <i>lazy</i>, in that they do not compute their results right away. Instead, they just remember the transformations applied to some base dataset (e.g. a file). The transformations are only computed when an action requires a result to be returned to the driver program. This design enables Spark to run more efficiently -- for example, we can realize that a dataset created through `map` will be used in a `reduce` and return only the result of the `reduce` to the driver, rather than the larger mapped dataset.
 
-One important transformation that sets Spark apart from other systems is *caching*. When you cache a distributed dataset, each node stores any slices of it that it computes in memory and reuses them in other actions on that dataset (or datasets derived from it). This allows future actions to be much faster (often by about 10x). Caching is a key tool for building iterative algorithms with Spark and for interactive use from the interpreter.
+One important transformation available in Spark is *caching*. When you cache a distributed dataset, each node stores any slices of it that it computes in memory and reuses them in other actions on that dataset (or datasets derived from it). This allows future actions to be much faster (often by about 10x). Caching is a key tool for building iterative algorithms with Spark and for interactive use from the interpreter.
 
 The following tables list the transformations and actions currently supported:
 
