@@ -13,7 +13,7 @@ In addition, to run Spark on a cluster, you will need to install [[Mesos|http://
 [[Mesos wiki|http://www.github.com/mesos/mesos/wiki]]. However, if you just want to run Spark on a single machine (possibly using multiple cores),
 you do not need Mesos.
 
-To build and run Spark, you will need to have Scala's `bin` directory in your `$PATH`,
+To build and run Spark, you will need to have Scala's `bin` directory in your `PATH`,
 or you will need to set the `SCALA_HOME` environment variable to point
 to where you've installed Scala. Scala must be accessible through one
 of these methods on Mesos slave nodes as well as on the master.
