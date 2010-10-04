@@ -28,8 +28,8 @@ to have the Makefile use the `fsc` compiler daemon instead of `scalac`.
 Spark comes with a number of samples programs in `src/examples`.
 To run one of the samples, use `./run <class> <params>` in the top-level Spark directory
 (the `run` script sets up the appropriate paths and launches that program).
-For example, `./run SparkLR` will run the Logistic Regression example. Each of the
-sample programs prints usage help if no params are given.
+For example, `./run SparkPi` will run a sample program that estimates Pi. Each of the
+examples prints usage help if no params are given.
 
 Note that all of the sample programs take a `<host>` parameter that is the Mesos master
 to connect to. This can be a Mesos URL, or `local` to run locally with one
