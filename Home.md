@@ -20,7 +20,7 @@ of these methods on Mesos slave nodes as well as on the master.
 
 Once you have set up Scala, run `make` in the top-level Spark directory to build Spark.
 
-*Tip:* If you are building Spark and examples repeatedly, `export USE_FSC=1`
+*Tip:* If you are building Spark repeatedly, `export USE_FSC=1`
 to have the Makefile use the `fsc` compiler daemon instead of `scalac`.
 
 # Testing the Build
