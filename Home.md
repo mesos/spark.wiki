@@ -4,7 +4,7 @@ Spark is a cluster computing framework that supports iterative jobs and interact
 
 # Downloading
 
-You can obtain Spark in two ways: by downloading a tagged "release" from [[the downloads page|http://github.com/mesos/spark/downloads]], or by checking it out directly from the Git repository using `git clone git://github.com/mesos/spark.git`.
+You can obtain Spark in two ways: by downloading a tagged "release" from the [[downloads page|http://github.com/mesos/spark/downloads]], or by checking it out from the Git repository using `git clone git://github.com/mesos/spark.git`.
 
 # Building
 
