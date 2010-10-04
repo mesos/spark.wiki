@@ -36,7 +36,7 @@ to connect to. This can be a [[Mesos master URL|http://www.github.com/mesos/meso
 thread, or `local[N]` to run locally with N threads. You should start by using `local` for testing.
 
 Finally, Spark can be used interactively from a modified version of the Scala interpreter that you can start through
-`./spark-shell`. This is a good way to learn Spark.
+`./spark-shell`. This is a great way to learn Spark.
 
 # Where to Go from Here
 
