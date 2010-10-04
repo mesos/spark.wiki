@@ -32,7 +32,7 @@ For example, `./run SparkPi` will run a sample program that estimates Pi. Each o
 examples prints usage help if no params are given.
 
 Note that all of the sample programs take a `<host>` parameter that is the Mesos master
-to connect to. This can be a Mesos URL, or `local` to run locally with one
+to connect to. This can be a [[Mesos master URL|http://www.github.com/mesos/mesos/wiki]], or `local` to run locally with one
 thread, or `local[N]` to run locally with N threads. You should start by using `local` for testing.
 
 Finally, Spark can be used interactively from a modified version of the Scala interpreter that you can start through
