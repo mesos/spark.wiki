@@ -8,7 +8,7 @@ You can obtain Spark in two ways: by downloading a tagged "release" from the [[d
 
 # Building
 
-Spark requires [[http://www.scala-lang.org|Scala 2.8]].
+Spark requires [[Scala 2.8|http://www.scala-lang.org]].
 In addition, to run Spark on a cluster, you will need to install [[Mesos|http://www.github.com/mesos/mesos]], using the instructions on the
 [[Mesos wiki|http://www.github.com/mesos/mesos/wiki]]. However, if you just want to run Spark on a single machine (possibly using multiple cores),
 you do not need Mesos.
