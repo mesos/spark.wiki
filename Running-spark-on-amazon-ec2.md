@@ -21,3 +21,17 @@ This guide describes how to get set up to run clusters (downloading Mesos and se
 	- `<num-slaves>` is the number of slave nodes to launch (try 1 at first), 
 	- `<cluster-name>` is the name to give to your cluster.
   - After everything launches, check that Mesos is up and sees all the slaves by going to the Mesos Web UI link printed at the end of the script (**http://<master-hostname>:8080**).
+
+
+## Running Jobs 
+
+  - Go into the `mesos/ec2` directory in the release of Mesos you downloaded.
+
+  - Run `./mesos-ec2 -k <keypair> -i <key-file> login <cluster-name>` to SSH into the cluster, where `<keypair>` and `<key-file>` are as above. (This is just for convenience; you could also use Elasticfox or the EC2 console.)
+
+  - Go into `mesos/frameworks/spark` to access the version of Spark built on your cluster.
+
+  - Set Spark up to run your code, either by placing it in `src/examples` or by modifying the `Makefile` and `run` script to support an external directory, as described in the [[local setup instructions|setting up Spark locally]].
+  - Copy your code (as well as Spark, if you rebuild it) to all the nodes. To do this, you can use the provided script `~/mesos-ec2/copy-dir`, which, given a directory path, RSYNCs it to all the slaves. If you've rebuilt Spark, use `copy-dir` on the `mesos/frameworks/spark` directory too.
+  - Use Spark's `run` script to launch your job. To have the job run on Mesos, pass `1@$HOSTNAME:1111` as the "master" argument to `SparkContext`, where `$HOSTNAME` is the host name of your master node (you can use Bash's built-in variable called `$HOSTNAME` for this).
+  - If your job needs to access large datasets, the fastest way to do that is to load them from Amazon S3 or an Amazon EBS device into an instance of the Hadoop Distributed File System (HDFS) on your nodes. The `mesos-ec2` script already sets up a HDFS instance for you. It's installed in `/root/hadoop-0.20.2`, and can be accessed using the `bin/hadoop` script in that directory. (NOTE: For now, HDFS only uses one disk per node, so it's not quite as fast as it should be; this will be fixed soon.) It is also possible to run a Spark job directly against a directory of files in S3 by passing a `%%s3://%%` URL to it, similar to how Hadoop gets run against S3.
