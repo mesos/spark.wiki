@@ -18,17 +18,14 @@ or you will need to set the `SCALA_HOME` environment variable to point
 to where you've installed Scala. Scala must be accessible through one
 of these methods on Mesos slave nodes as well as on the master.
 
-Once you have set up Scala, run `make` in the top-level Spark directory to build Spark.
-
-*Tip:* If you are building Spark repeatedly, `export USE_FSC=1`
-to have the Makefile use the `fsc` compiler daemon instead of `scalac`.
+Once you have set up Scala, run `sbt/sbt compile` in the top-level Spark directory to build Spark. (Spark uses [[Simple Build Tool|http://code.google.com/p/simple-build-tool/]], which is bundled with it.)
 
 # Testing the Build
 
 Spark comes with a number of samples programs in `src/examples`.
 To run one of the samples, use `./run <class> <params>` in the top-level Spark directory
 (the `run` script sets up the appropriate paths and launches that program).
-For example, `./run SparkPi` will run a sample program that estimates Pi. Each of the
+For example, `./run spark.examples.SparkPi` will run a sample program that estimates Pi. Each of the
 examples prints usage help if no params are given.
 
 Note that all of the sample programs take a `<host>` parameter that is the Mesos master
