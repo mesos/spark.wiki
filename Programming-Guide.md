@@ -127,6 +127,6 @@ res2: Int = 10
 
 # Where to Go from Here
 
-Several example jobs that use Spark are included in `src/examples`. Some of them have both Spark versions and local (non-parallel) versions, allowing you to see what had to be changed to make the program run on a cluster. You can run them using by passing the class name to the `run` script included in Spark -- for example, `./run SparkPi`. Each example program prints usage help when run without any arguments.
+Several example jobs that use Spark are included in `examples/src/main/scala`. Some of them have both Spark versions and local (non-parallel) versions, allowing you to see what had to be changed to make the program run on a cluster. You can run them using by passing the class name to the `run` script included in Spark -- for example, `./run SparkPi`. Each example program prints usage help when run without any arguments.
 
 Two of the sample applications -- computing Pi and logistic regression -- are also described on [[Matei Zaharia's website|http://www.cs.berkeley.edu/~matei/spark/]].
