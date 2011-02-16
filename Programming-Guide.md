@@ -4,6 +4,10 @@ A second abstraction in Spark is *shared variables* that can be used in parallel
 
 This guide shows each of these features and walks through some samples. It assumes some familiarity with Scala, especially with the syntax for [[closures|http://www.scala-lang.org/node/133]]. Note that Spark can be run interactively through the `spark-shell` interpreter. You might want to do that to follow along!
 
+# Linking Spark to Your Application
+
+To write a Spark application, you will need to add both Spark and its dependencies to your `CLASSPATH`. The easiest way to do this is to run `sbt/sbt assembly` to build both Spark and its dependencies into one JAR (`core/target/scala_2.8.1/spark-core-assembly-0.0.0.jar`), then add this JAR to your `CLASSPATH`. Alternatively, you can build Spark into one JAR and its dependencies into another with `sbt/sbt package` and `sbt/sbt dep-jar` respectively.
+
 # Initializing Spark
 
 The first thing a Spark program must do is to create a `SparkContext` object, which tells Spark how to access a cluster. This requires two parameters: a Mesos master name (or a special name to run in local mode), and a name for the job (to display in the Mesos UI). You can create a SparkContext by importing `spark.SparkContext` and using `new SparkContext(master, jobName)`.
