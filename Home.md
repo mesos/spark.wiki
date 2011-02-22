@@ -37,7 +37,7 @@ Finally, Spark can be used interactively from a modified version of the Scala in
 
 # Where to Go from Here
 
-* [[Spark Programming Guide|Programming Guide]]
+* [[Spark Programming Guide]]
 * [[Configuration]]
 * [[Running Spark on Amazon EC2]]
 
