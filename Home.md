@@ -41,11 +41,11 @@ Finally, Spark can be used interactively from a modified version of the Scala in
 * [[Configuration]]
 * [[Running Spark on Amazon EC2]]
 
-# Mailing List
-
-To keep up with Spark development or get help, sign up for the [[spark-users mailing list|https://lists.eecs.berkeley.edu/sympa/subscribe/spark-users]] at Berkeley.
-
 # Other Resources
 
 * [[Short introduction to Spark on Matei Zaharia's website|http://www.cs.berkeley.edu/~matei/spark]]
 * [[Spark workshop paper describing the programming model|http://www.cs.berkeley.edu/~matei/papers/2010/hotcloud_spark.pdf]]
+
+# Mailing List
+
+To keep up with Spark development or get help, sign up for the [[spark-users mailing list|https://lists.eecs.berkeley.edu/sympa/subscribe/spark-users]] at Berkeley.
