@@ -4,7 +4,7 @@ Spark is a MapReduce-like cluster computing framework designed to support low-la
 
 # Downloading
 
-You can obtain Spark in two ways: by downloading a tagged "release" from the [[downloads page|http://github.com/mesos/spark/downloads]], or by checking it out from the Git repository using `git clone git://github.com/mesos/spark.git`.
+We suggest obtaining Spark by checking out the master branch of the Git repository, using  `git clone git://github.com/mesos/spark.git`.
 
 # Building
 
