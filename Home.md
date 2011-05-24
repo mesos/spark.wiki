@@ -7,7 +7,7 @@ Get Spark by checking out the master branch of the Git repository, using `git cl
 # Building
 
 Spark requires [[Scala 2.8.1|http://www.scala-lang.org]].
-In addition, to run Spark on a cluster, you will need to install [[Mesos|http://www.github.com/mesos/mesos]], using the instructions in
+In addition, to run Spark on a cluster, you will need to install [[Mesos|http://www.github.com/mesos/mesos]], using the steps in
 [[Running Spark on Mesos]]. However, if you just want to run Spark on a single machine (possibly using multiple cores),
 you do not need Mesos.
 
