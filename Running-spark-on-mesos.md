@@ -12,4 +12,4 @@ git checkout -b pre-protobuf --track origin/pre-protobuf</pre>
 6. Copy Spark and Mesos to the _same_ path on all the nodes in the cluster.
 7. On your master node, edit `MESOS_HOME/conf/masters` to list your master and `MESOS_HOME/conf/slaves` to list the slaves. Then run `MESOS_HOME/deploy/start-mesos` to start it up. If all goes well, you should see Mesos's web UI on port 8080 of the master machine. See Mesos's [[deploy instructions|https://github.com/mesos/mesos/wiki/Deploy-Scripts]] for more information.
 
-Note that if you want to run Spark on Amazon EC2, there's an easy way to launch a cluster with Mesos, Spark, Hadoop and HDFS pre-configured: the [[EC2 launch scripts|Running-Spark-on-Amazon-EC2]].
+Note that if you want to run Spark on Amazon EC2, there's an easy way to launch a cluster with Mesos, Spark, and HDFS pre-configured: the [[EC2 launch scripts|Running-Spark-on-Amazon-EC2]].
