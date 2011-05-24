@@ -42,6 +42,7 @@ Finally, Spark can be used interactively from a modified version of the Scala in
 
 # Other Resources
 
+* [[Spark Homepage|http://www.spark-project.org]]
 * [[Short introduction to Spark on Matei Zaharia's website|http://www.cs.berkeley.edu/~matei/spark]]
 * [[Spark workshop paper describing the programming model|http://www.cs.berkeley.edu/~matei/papers/2010/hotcloud_spark.pdf]]
 
