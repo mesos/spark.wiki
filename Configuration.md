@@ -17,4 +17,4 @@ The most important thing to set first will probably be the memory (`SPARK_MEM`).
 
 ## Logging Configuration
 
-Spark uses Log4J for logging. You can configure it by adding a `log4j.properties` file in the `conf` directory. One way to start is to copy the existing `log4j.properties.template` located there.
+Spark uses [[log4j|http://logging.apache.org/log4j/]] for logging. You can configure it by adding a `log4j.properties` file in the `conf` directory. One way to start is to copy the existing `log4j.properties.template` located there.
