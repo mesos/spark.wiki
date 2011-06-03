@@ -82,7 +82,7 @@ The following tables list the transformations and actions supported:
 <tr><td> join(otherDataset) </td><td> When called on datasets of type (K, V) and (K, W), returns a dataset of (K, (V, W)) pairs with all pairs of elements for each key. </td></tr>
 <tr><td> cogroup(otherDataset) </td><td> When called on datasets of type (K, V) and (K, W), returns a dataset of (K, Seq[V], Seq[W]) tuples. </td></tr>
 <tr><td> cartesian(otherDataset) </td><td> When called on datasets of types T and U, returns a dataset of (T, U) pairs (all pairs of elements). </td></tr>
-<tr><td> cache() </td><td> Return a cached dataset, where slices will be stored in memory on cluster nodes after being computed, making subsequent uses of the dataset faster. </td></tr>
+<tr><td> cache() </td><td> Asks that the dataset be cached. Slices will be stored in memory on cluster nodes after being computed, making subsequent uses of the dataset faster. </td></tr>
 </table>
 
 ### Actions
