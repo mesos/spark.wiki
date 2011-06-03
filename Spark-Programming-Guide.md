@@ -74,12 +74,14 @@ The following tables list the transformations and actions supported:
 <tr><th>Transformation</th><th>Meaning</th></tr>
 <tr><td> map(<i>func</i>) </td><td> Return a new distributed dataset formed by passing each element of the source through a function <i>func</i>. </td></tr>
 <tr><td> filter(<i>func</i>) </td><td> Return a new dataset formed by selecting those elements of the source on which </i>func</i> returns true. </td></tr>
+<tr><td> flatMap(<i>func</i>) </td><td> Similar to map, but each input item can be mapped to 0 or more output items (so <i>func</i> should return a Seq rather than a single item). </td></tr>
 <tr><td> sample(<i>withReplacement</i>, <i>frac</i>, <i>seed</i>) </td><td> Sample a fraction <i>frac</i> of the data, with or without replacement, using a given random number seed. </td></tr>
 <tr><td> union(otherDataset) </td><td> Return a new dataset that contains the union of the elements in the source dataset and the argument. </td></tr>
 <tr><td> groupByKey() </td><td> When called on a dataset of (K, V) pairs, returns a dataset of (K, Seq[V]) pairs. </td></tr>
 <tr><td> reduceByKey(func) </td><td> When called on a dataset of (K, V) pairs, returns a dataset of (K, V) pairs where the values for each key are aggregated using the given reduce function. </td></tr>
 <tr><td> join(otherDataset) </td><td> When called on datasets of type (K, V) and (K, W), returns a dataset of (K, (V, W)) pairs with all pairs of elements for each key. </td></tr>
 <tr><td> cogroup(otherDataset) </td><td> When called on datasets of type (K, V) and (K, W), returns a dataset of (K, Seq[V], Seq[W]) tuples. </td></tr>
+<tr><td> cartesian(otherDataset) </td><td> When called on datasets of types T and U, returns a dataset of (T, U) pairs (all pairs of elements). </td></tr>
 <tr><td> cache() </td><td> Return a cached dataset, where slices will be stored in memory on cluster nodes after being computed, making subsequent uses of the dataset faster. </td></tr>
 </table>
 
