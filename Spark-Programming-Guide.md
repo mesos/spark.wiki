@@ -29,7 +29,7 @@ The master name can in one of three formats:
 
 If you are using the Spark interpreter, it creates a `SparkContext` for you (as a variable named `sc`), and it defaults to ''local'' as the master. You can make it use a different master by setting the `MASTER` environment variable before running `spark-shell`.
 
-If you are writing a standalone program and want to run on a Mesos cluster (rather than locally), you will also need to pass two other arguments to SparkContext's constructor: `sparkHome`, the path at which Spark is installed on the cluster machines, and `jars`, a list of JAR files containing your job's classes to ship to the workers. Alternatively, you could modify `conf/spark-env.sh` on you worker nodes to add your job's code to `SPARK_CLASSPATH`; see [[Configuration]] for details.
+If you are writing a standalone program and want to run on a Mesos cluster (rather than locally), you will also need to pass two other arguments to SparkContext's constructor: `sparkHome`, the path at which Spark is installed on the cluster machines, and `jars`, a list of JAR files containing your job's classes to ship to the workers. Alternatively, you could copy the code to the workers manually and set the `SPARK_CLASSPATH` environment variable to point to it; see [[Configuration]] for details.
 
 
 # Distributed Datasets
