@@ -101,6 +101,8 @@ The following tables list the transformations and actions supported:
 <tr><td> count() </td><td> Return the number of elements in the dataset. </td></tr>
 <tr><td> take(<i>n</i>) </td><td> Return an array with the first <i>n</i> elements of the dataset. Note that this is currently not executed in parallel. Instead, the driver program computes all the elements. </td></tr>
 <tr><td> first() </td><td> Return the first element of the dataset (similar to take(1)). </td></tr>
+<tr><td> saveAsTextFile(path) </td><td> Write the elements of the dataset as a text file (or set of text files) in a given directory in the local filesystem, HDFS or any other Hadoop-supported file system. Spark will call toString on each element to convert it to a line of text in the file. </td></tr>
+<tr><td> saveAsSequenceFile(path) </td><td> Write the elements of the dataset as a Hadoop SequenceFile in a given path in the local filesystem, HDFS or any other Hadoop-supported file system. This is only available on RDDs of key-value pairs that either implement Hadoop's Writable interface or are implicitly convertible to Writable (Spark includes conversions for basic types like Int, Double, String, etc). </td></tr>
 <tr><td> foreach(<i>func</i>) </td><td> Run a function <i>func</i> on each element of the dataset. This is usually done for side effects such as updating an accumulator variable (see below) or interacting with external storage systems. </td></tr>
 </table>
 
