@@ -8,6 +8,12 @@ This guide shows each of these features and walks through some samples. It assum
 
 To write a Spark application, you will need to add both Spark and its dependencies to your CLASSPATH. The easiest way to do this is to run `sbt/sbt assembly` to build both Spark and its dependencies into one JAR (`core/target/scala_2.8.1/spark-core-assembly-0.0.0.jar`), then add this to your CLASSPATH. Alternatively, you can build Spark into one JAR and its dependencies into another with `sbt/sbt package` and `sbt/sbt dep-jar` respectively.
 
+In addition, you'll need to import some Spark classes and implicit conversions. Add the following lines at the top of your program:
+```scala
+import spark.SparkContext
+import SparkContext._
+```
+
 # Initializing Spark
 
 The first thing a Spark program must do is to create a `SparkContext` object, which tells Spark how to access a cluster. This requires two parameters: a Mesos master name (or a special name to run in local mode), and a name for the job (to display in the Mesos UI). You can create a SparkContext by importing `spark.SparkContext` and using `new SparkContext(master, jobName)`.
