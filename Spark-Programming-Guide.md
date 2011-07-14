@@ -34,33 +34,33 @@ If you are writing a standalone program and want to run on a Mesos cluster (rath
 
 # Distributed Datasets
 
-Spark revolves around the concept of a distributed dataset, which is a collection of elements on which various operations can be executed in parallel. There are currently two types of distributed datasets: *parallel collections*, which take an existing Scala collection and run functions on it in parallel, and *Hadoop datasets*, which run functions on each record of a file in Hadoop distributed file system (or other storage system supported by Hadoop). Both types of datasets can be operated on through the same methods.
+Spark revolves around the concept of a _resilient distributed dataset_ (RDD), which is a fault-tolerant collection of elements that can be operated on in parallel. There are currently two types of RDDs: *parallelized collections*, which take an existing Scala collection and run functions on it in parallel, and *Hadoop datasets*, which run functions on each record of a file in Hadoop distributed file system or any other storage system supported by Hadoop. Both types of RDDs can be operated on through the same methods.
 
-## Parallel Collections
+## Parallelized Collections
 
-Parallel collections are created by calling `SparkContext`'s `makeRDD` method on an existing Scala collection (a `Seq` object). The elements of the collection are copied to form a distributed dataset that can be operated on in parallel. For example, here is some interpreter output showing how to create a parallel collection from an array:
+Parallelized collections are created by calling `SparkContext`'s `makeRDD` method on an existing Scala collection (a `Seq` object). The elements of the collection are copied to form a distributed dataset that can be operated on in parallel. For example, here is some interpreter output showing how to create a parallel collection from an array:
 
 ```text
 scala> val data = Array(1, 2, 3, 4, 5)
 data: Array[Int] = Array(1, 2, 3, 4, 5)
 
 scala> val distData = sc.makeRDD(data)
-distData: spark.ParallelArray[Int] = spark.ParallelArray@10d13e3e
+distData: spark.RDD[Int] = spark.ParallelCollection@10d13e3e
 ```
 
 Once created, the distributed dataset (`distData` here) can be operated on in parallel. For example, we might call `distData.reduce(_ + _)` to add up the elements of the array. We describe operations on distributed datasets later on.
 
-One important parameter for parallel collections is the number of *slices* to cut the dataset into. Spark will run one task for each slice of the cluster. Typically you want 2-4 slices for each CPU in your cluster. Normally, Spark tries to set the number of slices automatically based on your cluster. However, you can also set it manually by passing it as a second parameter to `parallelize` (e.g. `sc.parallelize(data, 2)`).
+One important parameter for parallel collections is the number of *slices* to cut the dataset into. Spark will run one task for each slice of the cluster. Typically you want 2-4 slices for each CPU in your cluster. Normally, Spark tries to set the number of slices automatically based on your cluster. However, you can also set it manually by passing it as a second parameter to `parallelize` (e.g. `sc.makeRDD(data, 2)`).
 
 ## Hadoop Datasets
 
-Spark can create distributed datasets from any file stored in the Hadoop distributed file system (HDFS) or other storage systems supported by Hadoop (including your local file system, [[Amazon S3|http://wiki.apache.org/hadoop/AmazonS3]], Hypertable, HBase, etc). Spark supports text files, SequenceFiles, other Hadoop InputFormats.
+Spark can create distributed datasets from any file stored in the Hadoop distributed file system (HDFS) or other storage systems supported by Hadoop (including your local file system, [[Amazon S3|http://wiki.apache.org/hadoop/AmazonS3]], Hypertable, HBase, etc). Spark supports text files, [[SequenceFiles|http://hadoop.apache.org/common/docs/current/api/org/apache/hadoop/mapred/SequenceFileInputFormat.html]], and any other Hadoop InputFormat.
 
-Text file datasets can be created using `SparkContext`'s `textFile` method. This method takes an URI for the file (either a local path on the machine, or a `hdfs://`, `s3n://`, `kfs://`, etc URI). Here is an example invocation:
+Text file RDDs can be created using `SparkContext`'s `textFile` method. This method takes an URI for the file (either a local path on the machine, or a `hdfs://`, `s3n://`, `kfs://`, etc URI). Here is an example invocation:
 
 ```text
 scala> val distFile = sc.textFile("data.txt")
-distFile: spark.HdfsTextFile = spark.HdfsTextFile@1d4cee08
+distFile: spark.RDD[String] = spark.HadoopRDD@1d4cee08
 ```
 
 Once created, `distFile` can be acted on by dataset operations. For example, we can add up the sizes of all the lines using the `map` and `reduce` operations as follows: `distFile.map(_.size).reduce(_ + _)`.
@@ -77,7 +77,7 @@ Distributed datasets support two types of operations: *transformations*, which c
 
 All transformations in Spark are <i>lazy</i>, in that they do not compute their results right away. Instead, they just remember the transformations applied to some base dataset (e.g. a file). The transformations are only computed when an action requires a result to be returned to the driver program. This design enables Spark to run more efficiently -- for example, we can realize that a dataset created through `map` will be used in a `reduce` and return only the result of the `reduce` to the driver, rather than the larger mapped dataset.
 
-One important transformation provided by Spark is *caching*. When you cache a distributed dataset, each node stores any slices of it that it computes in memory and reuses them in other actions on that dataset (or datasets derived from it). This allows future actions to be much faster (often by about 10x). Caching is a key tool for building iterative algorithms with Spark and for interactive use from the interpreter.
+One important transformation provided by Spark is *caching*. When you cache a distributed dataset, each node stores any slices of it that it computes in memory and reuses them in other actions on that dataset (or datasets derived from it). This allows future actions to be much faster (often by more than 10x). Caching is a key tool for building iterative algorithms with Spark and for interactive use from the interpreter.
 
 The following tables list the transformations and actions supported:
 
@@ -141,7 +141,7 @@ The interpreter session below shows an accumulator being used to add up the elem
 scala> val accum = sc.accumulator(0)
 accum: spark.Accumulator[Int] = 0
 
-scala> sc.parallelize(Array(1, 2, 3, 4)).foreach(x => accum += x)
+scala> sc.makeRDD(Array(1, 2, 3, 4)).foreach(x => accum += x)
 ...
 10/09/29 18:41:08 INFO SparkContext: Tasks finished in 0.317106 s
 
