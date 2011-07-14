@@ -34,17 +34,17 @@ If you are writing a standalone program and want to run on a Mesos cluster (rath
 
 # Distributed Datasets
 
-Spark revolves around the concept of a distributed dataset, which is a collection of elements on which various operations can be executed in parallel. There are currently two types of distributed datasets: *parallel collections*, which take an existing Scala collection and run functions on it in parallel, and *Hadoop files*, which run functions on each record of a file in Hadoop distributed file system (or other file systems supported by Hadoop). Both types of datasets can be operated upon by the same set of methods.
+Spark revolves around the concept of a distributed dataset, which is a collection of elements on which various operations can be executed in parallel. There are currently two types of distributed datasets: *parallel collections*, which take an existing Scala collection and run functions on it in parallel, and *Hadoop datasets*, which run functions on each record of a file in Hadoop distributed file system (or other storage system supported by Hadoop). Both types of datasets can be operated on through the same methods.
 
 ## Parallel Collections
 
-Parallel collections are created by calling `SparkContext`'s `parallelize` method on an existing Scala collection (a `Seq` object). The elements of the collection are copied to form a distributed dataset that can be operated on in parallel. For example, here is some interpreter output showing how to create a parallel collection from an array:
+Parallel collections are created by calling `SparkContext`'s `makeRDD` method on an existing Scala collection (a `Seq` object). The elements of the collection are copied to form a distributed dataset that can be operated on in parallel. For example, here is some interpreter output showing how to create a parallel collection from an array:
 
 ```text
 scala> val data = Array(1, 2, 3, 4, 5)
 data: Array[Int] = Array(1, 2, 3, 4, 5)
 
-scala> val distData = sc.parallelize(data)
+scala> val distData = sc.makeRDD(data)
 distData: spark.ParallelArray[Int] = spark.ParallelArray@10d13e3e
 ```
 
@@ -52,9 +52,9 @@ Once created, the distributed dataset (`distData` here) can be operated on in pa
 
 One important parameter for parallel collections is the number of *slices* to cut the dataset into. Spark will run one task for each slice of the cluster. Typically you want 2-4 slices for each CPU in your cluster. Normally, Spark tries to set the number of slices automatically based on your cluster. However, you can also set it manually by passing it as a second parameter to `parallelize` (e.g. `sc.parallelize(data, 2)`).
 
-## Hadoop Files
+## Hadoop Datasets
 
-Spark can create distributed datasets from any file stored in the Hadoop distributed file system (HDFS) or other file systems supported by Hadoop (including your local file system, [[Amazon S3|http://wiki.apache.org/hadoop/AmazonS3]], KFS, HBase, etc). Spark supports text files, SequenceFiles, and any Hadoop InputFormat.
+Spark can create distributed datasets from any file stored in the Hadoop distributed file system (HDFS) or other storage systems supported by Hadoop (including your local file system, [[Amazon S3|http://wiki.apache.org/hadoop/AmazonS3]], Hypertable, HBase, etc). Spark supports text files, SequenceFiles, other Hadoop InputFormats.
 
 Text file datasets can be created using `SparkContext`'s `textFile` method. This method takes an URI for the file (either a local path on the machine, or a `hdfs://`, `s3n://`, `kfs://`, etc URI). Here is an example invocation:
 
@@ -67,7 +67,9 @@ Once created, `distFile` can be acted on by dataset operations. For example, we 
 
 The `textFile` method also takes an optional second argument for controlling the number of slices of the file. By default, Spark creates one slice for each block of the file (blocks being 64MB by default in HDFS), but you can also ask for a higher number of slices by passing a larger value. Note that you cannot have fewer slices than blocks.
 
-For SequenceFiles and arbitrary InputFormats, use SparkContext's `sequenceFile[K, V]` and `hadoopFile[K, V, Format]` methods, where `K`, `V`, and `Format` are type names for the key class, value class and InputFormat.
+For [[SequenceFiles|http://hadoop.apache.org/common/docs/current/api/org/apache/hadoop/mapred/SequenceFileInputFormat.html]], use SparkContext's `sequenceFile[K, V]` method where `K` and `V` are the types of key and values in the file. These should be subclasses of Hadoop's [[Writable|http://hadoop.apache.org/common/docs/current/api/org/apache/hadoop/io/Writable.html]] interface, like [[IntWritable|http://hadoop.apache.org/common/docs/current/api/org/apache/hadoop/io/IntWritable.html]] and [[Text|http://hadoop.apache.org/common/docs/current/api/org/apache/hadoop/io/Text.html]]. In addition, Spark allows you to specify native types for a few common Writables; for example, `sequenceFile[Int, String]` will automatically read IntWritables and Texts.
+
+Finally, for other Hadoop InputFormats, you can use the `SparkContext.hadoopRDD` method, which takes an arbitrary `JobConf` and input format class, key class and value class. Set these the same way you would for a Hadoop job with your input source.
 
 ## Distributed Dataset Operations
 
