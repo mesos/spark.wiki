@@ -48,4 +48,4 @@ Finally, Spark can be used interactively from a modified version of the Scala in
 
 # Mailing List
 
-To keep up with Spark development or get help, sign up for the [[spark-users mailing list|https://lists.eecs.berkeley.edu/sympa/subscribe/spark-users]].
+To keep up with Spark development or get help, sign up for the [[spark-users mailing list|http://groups.google.com/group/spark-users]].
