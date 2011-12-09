@@ -3,7 +3,11 @@
 To run on a cluster, Spark uses the [[Mesos|http://www.mesosproject.org]] resource manager. Follow the steps below to install Mesos and Spark:
 
 1. Download and build Spark using the instructions [[here|Home]].
-2. Download the "pre-protobuf" branch of Mesos (Spark will also work with the master branch soon):
+2. Download either the trunk version of Mesos if you're using the master branch of Spark, or the pre-protobuf branch of Mesos if you're using Spark 0.3 or earlier. For the trunk version of Mesos, use:
+<pre>
+svn checkout http://svn.apache.org/repos/asf/incubator/mesos/trunk mesos
+</pre>
+For the pre-protobuf branch (for Spark 0.3 and earlier), use:
 <pre>git clone git://github.com/mesos/mesos
 cd mesos
 git checkout -b pre-protobuf --track origin/pre-protobuf</pre>
