@@ -10,9 +10,9 @@ This guide describes how to get Spark running on an EC2 cluster. It assumes you 
 - Run either `spark-shell` or another Spark program, setting the Mesos master to use to `1@<ec2-master-node>:5050`. You can also find this master URL in the file `~/mesos-ec2/cluster-name` in newer versions of Mesos.
 - Use the Mesos web UI at `http://<ec2-master-node>:8080` to view the status of your job.
 
-# Using a Newer Spark
+# Using Another Spark Version
 
-The Mesos EC2 machines may not come with the latest version of Spark. To use a newer version, you can run `git pull` to pull in `/root/spark` to pull in the latest version of Spark from `git`, and build it using `make`. You will also need to copy it to all the other nodes in the cluster using `~/mesos-ec2/copy-dir /root/spark`.
+The Mesos EC2 machines may not come with the latest version of Spark. To use a newer version, you can run `git pull` to pull in `/root/spark` to pull in the latest version of Spark from `git`, and build it using `sbt/sbt compile`. You will also need to copy it to all the other nodes in the cluster using `~/mesos-ec2/copy-dir /root/spark`.
 
 # Accessing Data in S3
 
