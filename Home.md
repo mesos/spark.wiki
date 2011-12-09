@@ -1,4 +1,4 @@
-Spark is a MapReduce-like cluster computing framework designed to support low-latency iterative jobs and interactive use from an interpreter. It is written in [[Scala|http://www.scala-lang.org]], a high-level language for the JVM, and exposes a clean language-integrated syntax that makes it easy to write parallel jobs. Spark runs on top of the [[Mesos|http://www.github.com/mesos/mesos]] cluster manager.
+Spark is a MapReduce-like cluster computing framework designed to support low-latency iterative jobs and interactive use from an interpreter. It is written in [[Scala|http://www.scala-lang.org]], a high-level language for the JVM, and exposes a clean language-integrated syntax that makes it easy to write parallel jobs. Spark runs on top of the [[Mesos|http://http://incubator.apache.org/mesos/]] cluster manager.
 
 # Downloading
 
@@ -7,7 +7,7 @@ Get Spark by checking out the master branch of the Git repository, using `git cl
 # Building
 
 Spark requires [[Scala 2.9 or 2.8|http://www.scala-lang.org]].
-In addition, to run Spark on a cluster, you will need to install [[Mesos|http://www.github.com/mesos/mesos]], using the steps in
+In addition, to run Spark on a cluster, you will need to install [[Mesos|http://incubator.apache.org/mesos/]], using the steps in
 [[Running Spark on Mesos]]. However, if you just want to run Spark on a single machine (possibly using multiple cores),
 you do not need Mesos.
 
