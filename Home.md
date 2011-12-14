@@ -20,7 +20,7 @@ Once you have set up Scala, run `sbt/sbt compile` (in the scala-2.8 branch, `sbt
 
 # Testing the Build
 
-Spark comes with a number of samples programs in the `examples` directory.
+Spark comes with a number of sample programs in the `examples` directory.
 To run one of the samples, use `./run <class> <params>` in the top-level Spark directory
 (the `run` script sets up the appropriate paths and launches that program).
 For example, `./run spark.examples.SparkPi` will run a sample program that estimates Pi. Each of the
