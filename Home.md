@@ -16,7 +16,15 @@ or you will need to set the `SCALA_HOME` environment variable to point
 to where you've installed Scala. Scala must be accessible through one
 of these methods on Mesos slave nodes as well as on the master.
 
-Once you have set up Scala, run `sbt/sbt compile` (in the scala-2.8 branch, `sbt/sbt update compile`) in the top-level Spark directory to build Spark. (Spark uses [[Simple Build Tool|http://code.google.com/p/simple-build-tool/]], which is bundled with it.)
+
+## Building Spark with Scala 2.8.*
+1. Check out the scala-2.8 git branch with: `git checkout -b scala-2.8 --track origin/scala-2.8` in the top-level Spark directory.
+2. Update dependencies and build Spark with: `sbt/sbt update compile`
+
+## Bulding Spark with Scala 2.9.*
+run `sbt/sbt compile` in the top-level Spark directory to build Spark. 
+
+Spark uses [[Simple Build Tool|http://code.google.com/p/simple-build-tool/]], which is bundled with it.
 
 # Testing the Build
 
