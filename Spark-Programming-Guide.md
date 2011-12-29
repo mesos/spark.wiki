@@ -26,7 +26,7 @@ The master name can in one of three formats:
 <tr><td> local[K] </td><td> Run Spark locally with K worker threads (which should be set to the number of cores on your machine). </td></tr>
 <tr><td> master@HOST:PORT </td><td> Connect Spark to the given Mesos master to run on a cluster. The host parameter is the hostname of the Mesos master. The port must be whichever one the master is configured to use, which is 5050 by default. The "master@" is always required (it's a process ID internal to Mesos). 
 <br /><br />
-NOTE: In earlier versions of Mesos (with Spark 0.3 and 0.2), you need to use 1@HOST:PORT instead of master@HOST:PORT.</td></tr>
+NOTE: In earlier versions of Mesos (for Spark 0.3 and 0.2), you need to use 1@HOST:PORT.</td></tr>
 </table>
 
 If you are using the Spark interpreter, it creates a `SparkContext` for you (as a variable named `sc`), and it defaults to ''local'' as the master. You can make it use a different master by setting the `MASTER` environment variable before running `spark-shell`.
