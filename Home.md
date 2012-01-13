@@ -46,6 +46,7 @@ Finally, Spark can be used interactively from a modified version of the Scala in
 * [[Configuration]]
 * [[Running Spark on Amazon EC2]] (easy way to launch a Spark cluster on EC2)
 * [[Running Spark on Mesos]] (to deploy to a cluster)
+* [[Spark Debugger]]
 * [[Bagel Programming Guide]]
 
 # Other Resources
