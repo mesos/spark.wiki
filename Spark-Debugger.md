@@ -66,3 +66,25 @@ where `path/to/event-log` is where you want the event log to go relative to `$SP
     ![Example RDD dependency graph](http://www.ankurdave.com/images/rdd-dep-graph.png)
 
 * Iterate over the `RDDCreation` entries in `r.events` (e.g. `for (RDDCreation(rdd, location) <- events)`) to access the RDD creation locations as well as the RDDs themselves.
+
+### Debugging a particular task
+
+Currently, you can only debug tasks that have thrown exceptions. Here's how to do that:
+
+1. Enable conventional debugging by setting `SPARK_JAVA_OPTS` in `conf/spark-env.sh` as follows:
+
+        export SPARK_JAVA_OPTS='-Xdebug -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8000'
+
+2. Run the Spark shell (`./spark-shell`).
+3. In another terminal, attach your favorite debugger to the Spark shell. For example, if you want to use jdb, run `jdb -attach 8000`.
+4. Find the `ExceptionEvent` associated with the exception you're interested in. You can do this by looking through the result of `r.events.collect { case e: ExceptionEvent => e }`. For example:
+
+        spark> val ex = r.events.collect { case e: ExceptionEvent => e }.head
+
+5. Tell your debugger to break when that exception is thrown. For example, in jdb:
+
+        > catch org.xml.sax.SAXParseException
+
+6. Run the task that threw the `ExceptionEvent` by calling `r.debugException(ex)`.
+7. When your debugger breaks, explore the local environment and step through your code as appropriate.
+8. After you're done, disable the breakpoint in your debugger and resume execution.
