@@ -64,3 +64,5 @@ Use `r.visualizeRDDs()` to visualize the RDDs as a dependency graph. For example
     /tmp/spark-rdds-3758182885839775712.pdf
 
 ![Example RDD dependency graph](http://www.ankurdave.com/images/rdd-dep-graph.png)
+
+Iterate over the `RDDCreation` entries in `r.events` (e.g. `for (RDDCreation(rdd, location) <- events)`) to access the RDD creation locations as well as the RDDs themselves.
