@@ -98,4 +98,4 @@ Currently, you can only debug tasks that have thrown exceptions. Here's how to d
 
 ### Detecting nondeterminism in your transformations
 
-After recomputing the RDDs you're interested in (in order to force your transformations to run), look at `r. checksumMismatches`. If it is non-empty, then one of your transformations is nondeterministic. You can find which one by looking at the `rddId` property of the `RDDChecksum`s.
+After recomputing the RDDs you're interested in (in order to force your transformations to run), look at `r.checksumMismatches`. If it is non-empty, then one of your transformations is nondeterministic. You can find which one by looking at the `rddId` property of the `RDDChecksum`s.
