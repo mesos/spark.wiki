@@ -39,6 +39,8 @@ where `path/to/event-log` is where you want the event log to go relative to `$SP
     spark> val r = new spark.EventLogReader(sc, Some("path/to/event-log"))
     r: spark.EventLogReader = spark.EventLogReader@726b37ad
 
+**Warning:** If the event log doesn't exist or is unreadable, this will silently fail and `r.events` will be empty.
+
 ### Exploring intermediate RDDs
 
 * Use `r.rdds` to get a list of intermediate RDDs generated during your program's execution. An RDD with id _x_ is located at <code>r.rdds(<i>x</i>)</code>. For example:
