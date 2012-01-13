@@ -88,3 +88,12 @@ Currently, you can only debug tasks that have thrown exceptions. Here's how to d
 6. Run the task that threw the `ExceptionEvent` by calling `r.debugException(ex)`.
 7. When your debugger breaks, explore the local environment and step through your code as appropriate.
 8. After you're done, disable the breakpoint in your debugger and resume execution.
+
+### Exploring performance information
+
+* To see the average processing time taken per element for each RDD, use `r.printProcessingTime()`.
+* To see the total time spent in serialization and deserialization, use `r.serializationTime`.
+
+### Detecting nondeterminism in your transformations
+
+After recomputing the RDDs you're interested in (in order to force your transformations to run), look at `r. checksumMismatches`. If it is non-empty, then one of your transformations is nondeterministic. You can find which one by looking at the `rddId` property of the `RDDChecksum`s.
