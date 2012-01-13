@@ -28,3 +28,5 @@ To turn on event logging for your program, set `$SPARK_JAVA_OPTS` in `conf/spark
     export SPARK_JAVA_OPTS='-Dspark.logging.eventLog=path/to/event-log'
 
 where `path/to/event-log` is where you want the event log to go relative to `$SPARK_HOME`.
+
+**Warning:** There's currently no way to disable the collection of performance data, which includes average element processing time and total serialization time. As a result, enabling the event log will probably slow your program down by 50% or so. Once the Spark debugger is released, it'll be possible to disable performance monitoring. Once that happens, overhead will be almost zero.
