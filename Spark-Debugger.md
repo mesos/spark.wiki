@@ -1,4 +1,4 @@
-_Summary:_ The Spark debugger provides replay debugging for Spark programs. It's currently in development, but you can try it out in the [event-log branch](https://github.com/mesos/spark/tree/event-log).
+_Summary:_ The Spark debugger provides replay debugging for deterministic (logic) errors in Spark programs. It's currently in development, but you can try it out in the [event-log branch](https://github.com/mesos/spark/tree/event-log).
 
 ## Introduction
 
@@ -11,7 +11,7 @@ But the Spark programming model lets us provide replay debugging for almost zero
 * Recompute and inspect intermediate RDDs after the program has finished.
 * Re-run a particular task in a single-threaded debugger to find exactly what went wrong.
 
-At least in theory, debugging a Spark program is now as easy as debugging a single-threaded one.
+For deterministic errors, debugging a Spark program is now as easy as debugging a single-threaded one.
 
 ## Approach
 
