@@ -57,3 +57,10 @@ Use `r.printRDDs()` to get a formatted list of intermediate RDDs, along with the
     #05: MappedValuesRDD      spark.bagel.examples.WikipediaPageRankStandalone$.pageRank(WikipediaPageRankStandalone.scala:91)
     #06: CoGroupedRDD         spark.bagel.examples.WikipediaPageRankStandalone$.pageRank(WikipediaPageRankStandalone.scala:92)
     [...]
+
+Use `r.visualizeRDDs()` to visualize the RDDs as a dependency graph. For example:
+
+    scala> r.visualizeRDDs
+    /tmp/spark-rdds-3758182885839775712.pdf
+
+![Example RDD dependency graph](http://www.ankurdave.com/images/rdd-dep-graph.png)
