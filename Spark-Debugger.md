@@ -1,4 +1,4 @@
-_Summary:_ The Spark debugger provides replay debugging for Spark programs. It's currently in development, but you can try it out in the `event-log` branch.
+_Summary:_ The Spark debugger provides replay debugging for Spark programs. It's currently in development, but you can try it out in the [event-log branch](https://github.com/mesos/spark/tree/event-log).
 
 ## Introduction
 
