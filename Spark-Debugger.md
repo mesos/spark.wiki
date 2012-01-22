@@ -91,6 +91,7 @@ _A note on nondeterminism:_ For fault recovery, Spark requires RDD transformatio
         })
 
     The Spark debugger will launch the task in a separate JVM, but you will see the task's stdout and stderr inline with the Spark shell. If you want to pass custom debugging arguments to the task's JVM (for example, to change the debugging port), set the optional `debugOpts` argument to `r.debugTask`. When `debugOpts` is left unset, it defaults to
+
         -Xdebug -agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=8000
 
 3. In another terminal, attach your favorite conventional debugger to the Spark shell. For example, if you want to use jdb, run `jdb -attach 8000`.
