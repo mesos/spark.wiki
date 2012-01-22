@@ -80,9 +80,9 @@ _A note on nondeterminism:_ For fault recovery, Spark requires RDD transformatio
 
         spark> val task = r.events.collect { case e: ExceptionEvent => e }.head.task
 
-    Otherwise, look through the list of all tasks in `r.tasks`, or browse tasks by RDD using `r.tasksForRDD(rdd)`.
+    Otherwise, look through the list of all tasks in `r.tasks`, or browse tasks by RDD using <code>r.tasksForRDD(<i>rdd</i>)</code>.
 
-2. Run the task by calling `r.debugTask(taskStageId, taskPartition)`. The task should contain these two values; you can extract them as follows:
+2. Run the task by calling <code>r.debugTask(<i>taskStageId</i>, <i>taskPartition</i>)</code>. The task should contain these two values; you can extract them as follows:
 
         val (taskStageId, taskPartition) = task match {
             case rt: ResultTask[_, _] => (rt.stageId, rt.partition)
