@@ -76,25 +76,30 @@ _A note on nondeterminism:_ For fault recovery, Spark requires RDD transformatio
 
 ### Debugging a particular task
 
-Currently, you can only debug tasks that have thrown exceptions. Here's how to do that:
+1. Find the task you want to debug. If the task threw an exception, the `ExceptionEvent` that was created will have a reference to the task. For example:
 
-1. Find the `ExceptionEvent` associated with the exception you're interested in. You can do this by looking through the result of `r.events.collect { case e: ExceptionEvent => e }`. For example:
+        spark> val task = r.events.collect { case e: ExceptionEvent => e }.head.task
 
-        spark> val ex = r.events.collect { case e: ExceptionEvent => e }.head
+    Otherwise, look through the list of all tasks in `r.tasks`, or browse tasks by RDD using `r.tasksForRDD(rdd)`.
 
-2. Run the task that threw the `ExceptionEvent` by calling `r.debugException(ex)`. The Spark debugger will launch the task in a separate JVM, but you will see the task's stdout and stderr inline with the Spark shell. If you want to pass custom debugging arguments to the task's JVM (for example, to change the debugging port), set the optional `debugOpts` argument to `r.debugException`. The default value of `debugOpts` is
+2. Run the task by calling `r.debugTask(taskStageId, taskPartition)`. The task should contain these two values; you can extract them as follows:
 
+        val (taskStageId, taskPartition) = task match {
+            case rt: ResultTask[_, _] => (rt.stageId, rt.partition)
+            case smt: ShuffleMapTask => (smt.stageId, smt.partition)
+            case _ => throw new UnsupportedOperationException
+        })
+
+    The Spark debugger will launch the task in a separate JVM, but you will see the task's stdout and stderr inline with the Spark shell. If you want to pass custom debugging arguments to the task's JVM (for example, to change the debugging port), set the optional `debugOpts` argument to `r.debugTask`. When `debugOpts` is left unset, it defaults to
         -Xdebug -agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=8000
 
 3. In another terminal, attach your favorite conventional debugger to the Spark shell. For example, if you want to use jdb, run `jdb -attach 8000`.
 
-4. Tell your debugger to break when that exception is thrown. For example, in jdb:
+4. Debug the task as you would debug a normal program. For example, to break when an exception is thrown:
 
         > catch org.xml.sax.SAXParseException
 
-5. Tell your debugger to resume execution of the task. For example, in jdb, use the `cont` command.
-6. When your debugger breaks, explore the local environment and step through your code as appropriate.
-7. After you're done, disable the breakpoint in your debugger and resume execution. When the task ends, its JVM will quit and control will return to the main Spark shell.
+5. When the task ends, its JVM will quit and control will return to the main Spark shell. To stop it prematurely, you can kill it from the debugger, or interrupt it from the terminal with Ctrl-C.
 
 ### Exploring performance information
 
