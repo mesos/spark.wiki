@@ -6,7 +6,7 @@ Get Spark by checking out the master branch of the Git repository, using `git cl
 
 # Building
 
-Spark requires [[Scala 2.9 or 2.8|http://www.scala-lang.org]].
+Spark requires [[Scala 2.9]].
 In addition, to run Spark on a cluster, you will need to install [[Mesos|http://incubator.apache.org/mesos/]], using the steps in
 [[Running Spark on Mesos]]. However, if you just want to run Spark on a single machine (possibly using multiple cores),
 you do not need Mesos.
@@ -16,14 +16,9 @@ or you will need to set the `SCALA_HOME` environment variable to point
 to where you've installed Scala. Scala must be accessible through one
 of these methods on Mesos slave nodes as well as on the master.
 
-Spark uses [[Simple Build Tool|http://code.google.com/p/simple-build-tool/]], which is bundled with it.
+Spark uses [[Simple Build Tool|http://code.google.com/p/simple-build-tool/]], which is bundled with it. To compile the code, go into the top-level Spark directory and run
 
-## Building Spark with Scala 2.8.*
-1. Check out the scala-2.8 git branch with: `git checkout -b scala-2.8 --track origin/scala-2.8` in the top-level Spark directory.
-2. Update dependencies and build Spark with: `sbt/sbt update compile`
-
-## Bulding Spark with Scala 2.9.*
-run `sbt/sbt compile` in the top-level Spark directory to build Spark. 
+    sbt/sbt compile
 
 # Testing the Build
 
