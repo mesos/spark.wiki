@@ -10,7 +10,7 @@ svn checkout -r 1205738 http://svn.apache.org/repos/asf/incubator/mesos/trunk me
 For the pre-protobuf branch (for Spark 0.3 and earlier), use:
 <pre>git clone git://github.com/mesos/mesos
 cd mesos
-git checkout -b pre-protobuf --track origin/pre-protobuf</pre>
+git checkout --track origin/pre-protobuf</pre>
 3. Configure Mesos using the `configure` script, passing the location of your `JAVA_HOME` using `--with-java-home`. Mesos comes with "template" configure scripts for different platforms, such as `configure.template.macosx`, so you can just run the one on your platform if it exists. See the [[Mesos wiki|https://github.com/mesos/mesos/wiki]] for other configuration options.
 4. Build Mesos using `make`.
 5. In Spark's `conf/spark-env.sh` file, add `export MESOS_HOME=<path to Mesos directory>`. If you don't have a `spark-env.sh`, copy `conf/spark-env.sh.template`. You should also set `SCALA_HOME` there if it's not on your system's default path.
