@@ -1,6 +1,6 @@
 # Running Spark on Mesos
 
-To run on a cluster, Spark uses the [[Mesos|http://www.mesosproject.org]] resource manager. Follow the steps below to install Mesos and Spark:
+To run on a cluster, Spark uses the [[Apache Mesos|http://incubator.apache.org/mesos/]] resource manager. Follow the steps below to install Mesos and Spark:
 
 1. Download and build Spark using the instructions [[here|Home]].
 2. Download either revision 1205738  of Mesos if you're using the master branch of Spark, or the pre-protobuf branch of Mesos if you're using Spark 0.3 or earlier. For the revision 1205738 of Mesos, use:
