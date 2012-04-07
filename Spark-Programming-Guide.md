@@ -141,13 +141,13 @@ Broadcast variables allow the programmer to keep a read-only variable cached on 
 
 Broadcast variables are created from a variable `v` by calling `SparkContext.broadcast(v)`. The broadcast variable is a wrapper around `v`, and its value can be accessed by calling the `value` method. The interpreter session below shows this:
 
-```text
+<pre>
 scala> val broadcastVar = sc.broadcast(Array(1, 2, 3))
 broadcastVar: spark.Broadcast[Array[Int]] = spark.Broadcast(b5c40191-a864-4c7d-b9bf-d87e1a4e787c)
 
 scala> broadcastVar.value
 res0: Array[Int] = Array(1, 2, 3)
-```
+</pre>
 
 After the broadcast variable is created, it should be used instead of the value `v` in any functions run on the cluster so that `v` is not shipped to the nodes more than once. In addition, the object `v` should not be modified after it is broadcast in order to ensure that all nodes get the same value of the broadcast variable (e.g. if the variable is shipped to a new node later).
 
@@ -158,7 +158,7 @@ Accumulators are variables that are only "added" to through an associative opera
 An accumulator is created from an initial value `v` by calling `SparkContext.accumulator(v)`. Tasks running on the cluster can then add to it using the `+=` operator. However, they cannot read its value. Only the driver program can read the accumulator's value, using its `value` method.
 
 The interpreter session below shows an accumulator being used to add up the elements of an array:
-```text
+<pre>
 scala> val accum = sc.accumulator(0)
 accum: spark.Accumulator[Int] = 0
 
@@ -168,7 +168,7 @@ scala> sc.parallelize(Array(1, 2, 3, 4)).foreach(x => accum += x)
 
 scala> accum.value
 res2: Int = 10
-```
+</pre>
 
 # Where to Go from Here
 
