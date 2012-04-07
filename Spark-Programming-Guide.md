@@ -92,9 +92,9 @@ The following tables list the transformations and actions supported:
 <tr><td> sample(<i>withReplacement</i>, <i>frac</i>, <i>seed</i>) </td><td> Sample a fraction <i>frac</i> of the data, with or without replacement, using a given random number seed. </td></tr>
 <tr><td> union(otherDataset) </td><td> Return a new dataset that contains the union of the elements in the source dataset and the argument. </td></tr>
 <tr><td> groupByKey([numTasks]) </td><td> When called on a dataset of (K, V) pairs, returns a dataset of (K, Seq[V]) pairs. 
-**Note:** By default, this uses only 8 parallel tasks to do the grouping. You can pass an optional `numTasks` argument to set a different number of tasks.
+<strong>Note:</strong> By default, this uses only 8 parallel tasks to do the grouping. You can pass an optional <code>numTasks</code> argument to set a different number of tasks.
 </td></tr>
-<tr><td> reduceByKey(func, [numTasks]) </td><td> When called on a dataset of (K, V) pairs, returns a dataset of (K, V) pairs where the values for each key are aggregated using the given reduce function. </td></tr>
+<tr><td> reduceByKey(func, [numTasks]) </td><td> When called on a dataset of (K, V) pairs, returns a dataset of (K, V) pairs where the values for each key are aggregated using the given reduce function. Like in <code>groupByKey</code>, the number of reduce tasks is configurable through an optional second argument. </td></tr>
 <tr><td> join(otherDataset, [numTasks]) </td><td> When called on datasets of type (K, V) and (K, W), returns a dataset of (K, (V, W)) pairs with all pairs of elements for each key. </td></tr>
 <tr><td> groupWith(otherDataset, [numTasks]) </td><td> When called on datasets of type (K, V) and (K, W), returns a dataset of (K, Seq[V], Seq[W]) tuples. This operation is also called CoGroup in other frameworks. </td></tr>
 <tr><td> cartesian(otherDataset) </td><td> When called on datasets of types T and U, returns a dataset of (T, U) pairs (all pairs of elements). </td></tr>
