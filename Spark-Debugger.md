@@ -15,7 +15,7 @@ For deterministic errors, debugging a Spark program is now as easy as debugging 
 
 ## Approach
 
-As your Spark program runs, the slaves report key events back to the master -- for example, RDD creations, RDD contents, and uncaught exceptions. (A full list of event types is in [EventLogging.scala](https://github.com/mesos/spark/blob/event-log/core/src/main/scala/spark/EventLogging.scala#L6).) The master logs those events, and you can load the event log into the debugger after your program is done running.
+As your Spark program runs, the slaves report key events back to the master -- for example, RDD creations, RDD contents, and uncaught exceptions. (A full list of event types is in [EventLogging.scala](https://github.com/mesos/spark/blob/arthur/core/src/main/scala/spark/EventLogging.scala).) The master logs those events, and you can load the event log into the debugger after your program is done running.
 
 _A note on nondeterminism:_ For fault recovery, Spark requires RDD transformations (for example, the function passed to `RDD.map`) to be deterministic. The Spark debugger also relies on this property, and it can also warn you if your transformation is nondeterministic. This works by checksumming the contents of each RDD and comparing the checksums from the original execution to the checksums after recomputing the RDD in the debugger.
 
@@ -25,20 +25,15 @@ _A note on nondeterminism:_ For fault recovery, Spark requires RDD transformatio
 
 * To turn on event logging for your program, set `$SPARK_JAVA_OPTS` in `conf/spark-env.sh` as follows:
     
-        export SPARK_JAVA_OPTS='-Dspark.logging.eventLog=path/to/event-log'
+        export SPARK_JAVA_OPTS='-Dspark.arthur.logPath=path/to/event-log'
     
     where `path/to/event-log` is where you want the event log to go relative to `$SPARK_HOME`.
 
-* To enable the collection of performance data, which includes average element processing time and total serialization time, set `$SPARK_JAVA_OPTS` as follows:
-    
-        export SPARK_JAVA_OPTS='-Dspark.logging.eventLog=path/to/event-log
-                                -Dspark.logging.measurePerformance=true'
-    
-    This will probably slow your program down by 30% or so.
+    **Warning:** If `path/to/event-log` already exists, event logging will be automatically disabled.
 
 ### Loading the event log into the debugger
 
-1. Run a Spark shell with `./spark-shell`.
+1. Run a Spark shell with `MASTER=<i>host</i> ./spark-shell`.
 2. Use `EventLogReader` to load the event log as follows:
 
         spark> val r = new spark.EventLogReader(sc, Some("path/to/event-log"))
@@ -80,7 +75,7 @@ _A note on nondeterminism:_ For fault recovery, Spark requires RDD transformatio
 
         spark> val task = r.events.collect { case e: ExceptionEvent => e }.head.task
 
-    Otherwise, look through the list of all tasks in `r.tasks`, or browse tasks by RDD using <code>r.tasksForRDD(<i>rdd</i>)</code>.
+    Otherwise, look through the list of all tasks in `r.tasks`, or browse tasks by RDD using <code>r.tasksForRDD(<i>rdd</i>)</code>, which returns a list of tasks whose input is the given RDD.
 
 2. Run the task by calling <code>r.debugTask(<i>taskStageId</i>, <i>taskPartition</i>)</code>. The task should contain these two values; you can extract them as follows:
 
