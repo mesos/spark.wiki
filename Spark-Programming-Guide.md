@@ -6,7 +6,7 @@ This guide shows each of these features and walks through some samples. It assum
 
 # Linking with Spark
 
-To write a Spark application, you will need to add both Spark and its dependencies to your CLASSPATH. The easiest way to do this is to run `sbt/sbt assembly` to build both Spark and its dependencies into one JAR (`core/target/scala_2.9.1/spark-core-assembly-0.0.0.jar`), then add this to your CLASSPATH. Alternatively, you can publish Spark to the Maven cache on your machine using `sbt/sbt publish`, and add a dependency on it.
+To write a Spark application, you will need to add both Spark and its dependencies to your CLASSPATH. The easiest way to do this is to run `sbt/sbt assembly` to build both Spark and its dependencies into one JAR (`core/target/scala_2.9.1/spark-core-assembly-0.0.0.jar`), then add this to your CLASSPATH. Alternatively, you can publish Spark to the Maven cache on your machine using `sbt/sbt publish`. It will be an artifact called `spark-core` under the organization `org.spark-project`.
 
 In addition, you'll need to import some Spark classes and implicit conversions. Add the following lines at the top of your program:
 
