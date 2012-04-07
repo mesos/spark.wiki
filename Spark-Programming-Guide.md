@@ -9,16 +9,22 @@ This guide shows each of these features and walks through some samples. It assum
 To write a Spark application, you will need to add both Spark and its dependencies to your CLASSPATH. The easiest way to do this is to run `sbt/sbt assembly` to build both Spark and its dependencies into one JAR (`core/target/scala_2.8.1/spark-core-assembly-0.0.0.jar`), then add this to your CLASSPATH. Alternatively, you can build Spark into one JAR and its dependencies into another with `sbt/sbt package` and `sbt/sbt dep-jar` respectively.
 
 In addition, you'll need to import some Spark classes and implicit conversions. Add the following lines at the top of your program:
-```scala
-import spark.SparkContext
-import SparkContext._
-```
+
+    import spark.SparkContext
+    import SparkContext._
 
 # Initializing Spark
 
-The first thing a Spark program must do is to create a `SparkContext` object, which tells Spark how to access a cluster. This requires two parameters: a Mesos master name (or a special name to run in local mode), and a name for the job (to display in the Mesos UI). You can create a SparkContext by importing `spark.SparkContext` and using `new SparkContext(master, jobName)`.
+The first thing a Spark program must do is to create a `SparkContext` object, which tells Spark how to access a cluster.
+This is done through the following constructor:
 
-The master name can in one of three formats:
+    new SparkContext(master, jobName, [sparkHome], [jars])
+
+The `master` parameter is a string specifying a [[Mesos|Running Spark on Mesos]] cluster to connect to, or a special "local" string to run in local mode, as described below. `jobName` is a name for your job, which will be shown in the Mesos web UI when running on a cluster. Finally, the last two parameters are needed to deploy your code to a cluster if running on Mesos, as described later.
+
+### Master Names
+
+The master name can be in one of three formats:
 
 <table>
 <tr><th>Master Name</th><th>Meaning</th></tr>
@@ -29,9 +35,18 @@ The master name can in one of three formats:
 NOTE: In earlier versions of Mesos (for Spark 0.3 and 0.2), you need to use 1@HOST:PORT.</td></tr>
 </table>
 
-If you are using the Spark interpreter, it creates a `SparkContext` for you (as a variable named `sc`), and it defaults to ''local'' as the master. You can make it use a different master by setting the `MASTER` environment variable before running `spark-shell`.
+### Deploying to a Cluster
 
-If you are writing a standalone program and want to run on a Mesos cluster (rather than locally), you will also need to pass two other arguments to SparkContext's constructor: `sparkHome`, the path at which Spark is installed on the cluster machines, and `jars`, a list of JAR files containing your job's classes to ship to the workers. Alternatively, you could copy the code to the workers manually and set the `SPARK_CLASSPATH` environment variable to point to it; see [[Configuration]] for details.
+If you want to run your job on a cluster, you will need to specify the two optional parameters:
+
+* `sparkHome`: The path at which Spark is installed on your worker machines (it should be the same on all of them).
+* `jars`: A list of JAR files on the local machine containing your job's code and any dependencies, which Spark will deploy to all the worker nodes. You'll need to package your job into a set of JARs using your build system. For example, if you're using SBT, the [sbt-assembly](https://github.com/sbt/sbt-assembly) plugin is a good way to make a single JAR with your code and dependencies.
+
+If some classes will be shared across _all_ your jobs, it's also possible to copy them to the workers manually and set the `SPARK_CLASSPATH` environment variable in `conf/spark-env.sh` to point to them; see [[Configuration]] for details.
+
+### Getting a SparkContext in the Spark Interpreter
+
+If you are using the Spark interpreter, it creates a special interpreter-aware `SparkContext` for you (as a variable named `sc`), and it defaults to ''local'' as the master. You can make it use a different master by setting the `MASTER` environment variable before running `spark-shell`. Creating your own `SparkContext` object in the interpreter will _not_ work.
 
 
 # Distributed Datasets
@@ -114,7 +129,7 @@ The following tables list the transformations and actions supported:
 </table>
 
 ### Caching
-Calling `cache()` on an RDD asks that it be stored in memory after the first time it is computed. Different partitions of the dataset will be stored on the different cluster nodes that computed them, making subsequent uses of the dataset faster.
+Calling `cache()` on an RDD asks that it be stored in memory after the first time it is computed. Different partitions of the dataset will be stored on the different cluster nodes that computed them, making subsequent uses of the dataset faster. The cache is fault-tolerant -- if any partition of an RDD is lost, it will be recomputed using the transformations that originally created it.
 
 # Shared Variables
 
