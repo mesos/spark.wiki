@@ -1,4 +1,3 @@
-
 # Bagel Programming Guide
 
 **Bagel** is a Spark implementation of Google's [Pregel](http://portal.acm.org/citation.cfm?id=1807184) graph processing framework. Bagel currently supports basic graph computation, combiners, and aggregators.
@@ -88,37 +87,52 @@ _Example: PageRank with combiners_
 
 ### Aggregators
 
-_TODO_
+Aggregators perform a reduce across all vertices after each superstep, and provide the result to each vertex in the next superstep.
+
+For aggregator support, Bagel can optionally take an aggregator function that reduces across each vertex.
+
+_Example_
 
 ### Operations
 
-Here is a comprehensive listing of the actions and objects in the Bagel API:
+Here are the actions and types in the Bagel API. See [Bagel.scala](https://github.com/mesos/spark/blob/master/bagel/src/main/scala/spark/Bagel.scala) for details.
 
 #### Actions
 
-    Bagel.run(spark, vertices, messages)([combiner], [aggregator], [superstep], [numSplits])(compute)
+    # Full form
+    Bagel.run(sc, vertices, messages, combiner, aggregator, partitioner, numSplits)(compute)
+        where compute takes (vertex: V, combinedMessages: Option[C], aggregated: Option[A], superstep: Int)
+        and returns (newVertex: V, outMessages: Array[M])
+    # Abbreviated forms
+    Bagel.run(sc, vertices, messages, combiner, partitioner, numSplits)(compute)
+        where compute takes (vertex: V, combinedMessages: Option[C], superstep: Int)
+        and returns (newVertex: V, outMessages: Array[M])
+    Bagel.run(sc, vertices, messages, combiner, numSplits)(compute)
+        where compute takes (vertex: V, combinedMessages: Option[C], superstep: Int)
+        and returns (newVertex: V, outMessages: Array[M])
+    Bagel.run(sc, vertices, messages, numSplits)(compute)
+        where compute takes (vertex: V, messages: Option[Array[M]], superstep: Int)
+        and returns (newVertex: V, outMessages: Array[M])
 
 #### Types
 
-    compute: V, Option[C], A, Int => (V, Iterable[M])
     trait Combiner[M, C] {
       def createCombiner(msg: M): C
       def mergeMsg(combiner: C, msg: M): C
       def mergeCombiners(a: C, b: C): C
     }
+    
     trait Aggregator[V, A] {
       def createAggregator(vert: V): A
       def mergeAggregators(a: A, b: A): A
     }
+    
     trait Vertex {
-      def id: String
       def active: Boolean
     }
-    trait Message {
-      def targetId: String
-    }
-    trait Edge {
-      def targetId: String
+    
+    trait Message[K] {
+      def targetId: K
     }
 
 ## Where to Go from Here
