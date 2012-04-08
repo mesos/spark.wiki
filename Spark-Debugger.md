@@ -97,13 +97,8 @@ _A note on nondeterminism:_ For fault recovery, Spark requires RDD transformatio
 
 5. When the task ends, its JVM will quit and control will return to the main Spark shell. To stop it prematurely, you can kill it from the debugger, or interrupt it from the terminal with Ctrl-C.
 
-### Exploring performance information
-
-First, make sure you have run your program with performance data collection enabled as described above.
-
-* To see the average processing time taken per element for each RDD, use `r.printProcessingTime()`.
-* To see the total time spent in serialization and deserialization, use `r.serializationTime`.
-
 ### Detecting nondeterminism in your transformations
 
-After recomputing the RDDs you're interested in (in order to force your transformations to run), look at `r.checksumMismatches`. If it is non-empty, then one of your transformations is nondeterministic. You can find which one by looking at the `rddId` property of the `RDDChecksum`s.
+When a task gets run more than once, Arthur is able to compare the checksums of the task's output. If they are different, Arthur will insert a `ChecksumEvent` into  `r.checksumMismatches` and print a warning like the following:
+
+    12/04/07 11:42:44 WARN spark.EventLogWriter: Nondeterminism detected in shuffle output on RDD 2, partition 3, output split 0
