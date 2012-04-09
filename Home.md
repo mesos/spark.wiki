@@ -47,7 +47,7 @@ Finally, Spark can be used interactively from a modified version of the Scala in
 # Other Resources
 
 * [[Spark Homepage|http://www.spark-project.org]]
-* [[Short Examples|http://spark-project.org/examples.html]] (more also available in the [examples subfolder](https://github.com/mesos/spark/tree/master/examples/src/main/scala/spark/examples) of the Spark codebase)
+* [[Code Examples|http://spark-project.org/examples.html]] (more also available in the [examples subfolder](https://github.com/mesos/spark/tree/master/examples/src/main/scala/spark/examples) of the Spark codebase)
 * [[Paper describing the programming model|http://www.cs.berkeley.edu/~matei/papers/2012/nsdi_spark.pdf]]
 
 # Mailing List
