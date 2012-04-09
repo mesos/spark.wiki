@@ -37,7 +37,7 @@ Finally, Spark can be used interactively from a modified version of the Scala in
 
 # Where to Go from Here
 
-* [[Spark Programming Guide]]: how to get started using Spark and details on the API
+* [[Spark Programming Guide]]: how to get started using Spark, and details on the API
 * [[Running Spark on Amazon EC2]]: scripts that let you launch a cluster on EC2 in about 5 minutes
 * [[Running Spark on Mesos]]: instructions on how to deploy to a private cluster
 * [[Configuration]]
