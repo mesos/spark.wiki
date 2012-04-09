@@ -56,4 +56,4 @@ To keep up with Spark development or get help, sign up for the [[spark-users mai
 
 # Community
 
-If you're in the San Francisco Bay Area, there's a regular [Spark meetup](http://www.meetup.com/spark-users/) running every few weeks. Come by to meet the developers and other users.
+If you're in the San Francisco Bay Area, there's a regular [Spark meetup](http://www.meetup.com/spark-users/) every few weeks. Come by to meet the developers and other users.
