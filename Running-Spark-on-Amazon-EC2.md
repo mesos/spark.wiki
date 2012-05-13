@@ -7,7 +7,7 @@ This guide describes how to get Spark running on an EC2 cluster. It assumes you 
 - Log into your EC2 cluster's master node using `mesos-ec2 -k <keypair> -i <key-file> login cluster-name`.
 - Go into the `spark` directory in `root`'s home directory. 
 - Optionally edit `conf/spark-env.sh` to add extra classes to `SPARK_CLASSPATH`. If you do this, you will also need to copy your classes to the same location to all nodes. You can use the script `~/mesos-ec2/copy-dir` to do this (give it the name of a directory to copy). After you've copied the classes, make sure you also copy `conf/spark-env.sh` to all the nodes by running `~/mesos-ec2/copy-dir /root/spark/conf`.
-- Run either `spark-shell` or another Spark program, setting the Mesos master to use to `1@<ec2-master-node>:5050`. You can also find this master URL in the file `~/mesos-ec2/cluster-name` in newer versions of Mesos.
+- Run either `spark-shell` or another Spark program, setting the Mesos master to use to `master@<ec2-master-node>:5050`. You can also find this master URL in the file `~/mesos-ec2/cluster-url` in newer versions of Mesos.
 - Use the Mesos web UI at `http://<ec2-master-node>:8080` to view the status of your job.
 
 # Using a Newer Spark Version
