@@ -1,4 +1,4 @@
 1. Create directory for spark:
-    `~$ mkdir SparkTest`
+`~$ mkdir SparkTest`
 
-2. 
+2. Copy the sbt files in ~/spark/sbt directory:
