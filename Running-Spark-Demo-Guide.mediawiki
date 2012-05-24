@@ -1,4 +1,4 @@
-1. Create directory for spark:
+1. Create directory for spark demo:
     ~$ mkdir SparkTest
 
 2. Copy the sbt files in ~/spark/sbt directory:
@@ -8,4 +8,7 @@
     #!/bin/bash
     java -Xmx800M -XX:MaxPermSize=150m -jar $(dirname $0)/sbt-launch-*.jar "$@"
 
-4. 
+4. In the main spark directory:
+    ~/spark$ sbt/sbt assembly
+
+5.
