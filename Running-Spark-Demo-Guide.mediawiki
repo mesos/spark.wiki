@@ -25,4 +25,5 @@
       }
     }
 
-7. 
+7. Run the Test1.scala file:
+    ~/SparkTest$ sbt/sbt run
