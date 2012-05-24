@@ -11,4 +11,17 @@
 4. In the main spark directory:
     ~/spark$ sbt/sbt assembly
 
-5.
+5. create a source file in ~/SparkTest/src/main/scala directory:
+    ~/SparkTest/src/main/scala$ vi Test1.scala
+
+6. Make the contain of the Test1.scala file like this:
+    import spark.SparkContext
+    import spark.SparkContext._
+
+    object Test1 {
+      def main(args: Array[String]) {
+        val sc = new SparkContext("local", "SparkTest")
+        println(sc.parallelize(1 to 10).reduce(_ + _))
+        System.exit(0)
+      }
+    }
