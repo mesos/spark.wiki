@@ -126,15 +126,6 @@ storage.
 `./spark-ec2 destroy <cluster-name>` as described in the previous
 section.
 
-Running with a Different AMI
-============================
-
-The `spark-ec2` script figures out the latest Amazon machine image (AMI)
-published by the Spark team by default and launches that. However, you can
-make your own AMI based on this one and add your own preconfigured software
-on it if you'd like. In this case, pass the `--ami` option to the script
-to tell it which AMI to use.
-
 Limitations
 ===========
 
@@ -146,3 +137,6 @@ Limitations
   group manually and then use `spark-ec2 launch --resume` to start a cluster with
   them.
 - Support for spot instances is limited.
+
+If you have a patch or suggestion for one of these limitations, feel free to
+[[contribute|Contributing to Spark]] it!
