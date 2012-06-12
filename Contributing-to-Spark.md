@@ -13,7 +13,6 @@ Here are a few tips to get your contribution in:
   * Maximum line length of 100 characters.
   * No "infix" syntax for methods other than operators. For example, don't write
     `table containsKey myKey`; write `table.containsKey(myKey)` instead.
-  * UPPERCASE_WORDS for constant names.
 - Add unit tests to your new code. We use [[ScalaTest|http://www.scalatest.org/]] for
   testing. Just add a new Suite in `core/src/test`, or methods to an existing Suite.
 
