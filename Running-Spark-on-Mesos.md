@@ -7,7 +7,7 @@ To run on a cluster, Spark uses the [[Apache Mesos|http://incubator.apache.org/m
 1. Download and build Spark using the instructions [[here|Home]].
 2. Download Mesos 0.9.0 from a [[mirror|http://www.apache.org/dyn/closer.cgi/incubator/mesos/mesos-0.9.0-incubating/]].
 3. Configure Mesos using the `configure` script, passing the location of your `JAVA_HOME` using `--with-java-home`. Mesos comes with "template" configure scripts for different platforms, such as `configure.macosx`, so you can just run the one on your platform if it exists. See the README file in the Mesos directory for other configuration options.
-   * Note: If you want to run Mesos without installing it into the default paths on your system (e.g. if you don't have administrative privileges to install it), you should also pass the `--prefix` option to `configure` to tell it where to install. For example, pass `--prefix=/home/username/mesos`.
+   * **Note:** If you want to run Mesos without installing it into the default paths on your system (e.g. if you don't have administrative privileges to install it), you should also pass the `--prefix` option to `configure` to tell it where to install. For example, pass `--prefix=/home/username/mesos`.
 4. Build Mesos using `make` and install it using `make install`.
 5. Create a file called `spark-env.sh` in Spark's `conf` directory, by copying `conf/spark-env.sh.template`.
 6. In your new `conf/spark-env.sh` file, add `export MESOS_NATIVE_LIBRARY=<path to libmesos.so>`. This is usually `/usr/local/lib/libmesos.so` or `<prefix>/lib/libmesos.so` if you passed a prefix to configure, and on Mac OS X, it is `libmesos.dylib` instead of `libmesos.so`. Additionally, set `SCALA_HOME` in `spark-env.sh` if Scala is not on your system's default path.
