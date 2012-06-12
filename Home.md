@@ -43,6 +43,7 @@ Finally, Spark can be used interactively from a modified version of the Scala in
 * [[Configuration]]
 * [[Bagel Programming Guide]]: implementation of Google's Pregel on Spark
 * [[Spark Debugger]]: experimental work on a debugger for Spark jobs
+* [[Contributing to Spark]]
 
 # Other Resources
 
