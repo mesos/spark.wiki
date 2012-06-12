@@ -5,8 +5,8 @@ Here are a few tips to get your contribution in:
 
 - Break your work into small, single-purpose patches if possible. It's much harder to merge
   in a large change with a lot of disjoint features.
-- Submit the patch as a GitHub pull request. For a tutorial on how to do this, please see
-  the GitHub guide pages on [[forking a repo|https://help.github.com/articles/fork-a-repo]]
+- Submit the patch as a GitHub pull request. For a tutorial, see
+  the GitHub guides on [[forking a repo|https://help.github.com/articles/fork-a-repo]]
   and [[sending a pull request|https://help.github.com/articles/using-pull-requests]].
 - Follow the style of the existing codebase. Specifically, we use [[standard Scala
   style guide|http://docs.scala-lang.org/style/]], but with the following changes:
