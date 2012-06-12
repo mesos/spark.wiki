@@ -1,18 +1,22 @@
 This guide describes how to get Spark running on an EC2 cluster. It assumes you have already signed up for Amazon EC2 account on the [[Amazon Web Services site|http://aws.amazon.com/]].
 
-# Basic Process
+# For Spark 0.5
 
-- Download Mesos using the instructions on the [[Mesos wiki|http://github.com/mesos/mesos/wiki]].
+Spark now includes some [EC2 Scripts] for launching and managing clusters on EC2. You can typically launch a cluster in about five minutes. Follow the instructions at this link for details.
+
+# For older versions of Spark
+
+Older versions of Spark use the EC2 launch scripts included in Mesos. You can use them as follows:
+- Download Mesos using the instructions on the [[Mesos wiki|http://github.com/mesos/mesos/wiki]]. There's no need to compile it.
 - Launch a Mesos EC2 cluster following the [[EC2 guide on the Mesos wiki|http://github.com/mesos/mesos/wiki/EC2-Scripts]]. (Essentially, this involves setting some environment variables and running a Python script.)
 - Log into your EC2 cluster's master node using `mesos-ec2 -k <keypair> -i <key-file> login cluster-name`.
 - Go into the `spark` directory in `root`'s home directory. 
-- Optionally edit `conf/spark-env.sh` to add extra classes to `SPARK_CLASSPATH`. If you do this, you will also need to copy your classes to the same location to all nodes. You can use the script `~/mesos-ec2/copy-dir` to do this (give it the name of a directory to copy). After you've copied the classes, make sure you also copy `conf/spark-env.sh` to all the nodes by running `~/mesos-ec2/copy-dir /root/spark/conf`.
 - Run either `spark-shell` or another Spark program, setting the Mesos master to use to `master@<ec2-master-node>:5050`. You can also find this master URL in the file `~/mesos-ec2/cluster-url` in newer versions of Mesos.
 - Use the Mesos web UI at `http://<ec2-master-node>:8080` to view the status of your job.
 
 # Using a Newer Spark Version
 
-The Mesos EC2 machines may not come with the latest version of Spark. To use a newer version, you can run `git pull` to pull in `/root/spark` to pull in the latest version of Spark from `git`, and build it using `sbt/sbt compile`. You will also need to copy it to all the other nodes in the cluster using `~/mesos-ec2/copy-dir /root/spark`.
+The Spark EC2 machines may not come with the latest version of Spark. To use a newer version, you can run `git pull` to pull in `/root/spark` to pull in the latest version of Spark from `git`, and build it using `sbt/sbt compile`. You will also need to copy it to all the other nodes in the cluster using `~/mesos-ec2/copy-dir /root/spark`.
 
 # Accessing Data in S3
 
