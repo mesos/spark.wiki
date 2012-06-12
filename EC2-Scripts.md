@@ -1,6 +1,5 @@
-
 The `spark-ec2` script located in the Spark's `ec2` directory allows you
-to launch, manage and shut down Spark clusters on Amazon EC2. It is based
+to launch, manage and shut down Spark clusters on Amazon EC2. It builds
 on the [Mesos EC2 script](https://github.com/mesos/mesos/wiki/EC2-Scripts)
 in Apache Mesos.
 
@@ -109,12 +108,11 @@ before stopping them.***
 -   Go into the `ec2` directory in the release of Mesos you downloaded.
 -   Run `./spark-ec2 destroy <cluster-name>`.
 
-Pausing and Restarting EBS-Backed Clusters
-==========================================
+Pausing and Restarting Clusters
+===============================
 
-The `spark-ec2` script also supports pausing a cluster if you are using
-EBS-backed virtual machines (which all of our machine images are by
-default). In this case, the VMs are stopped but not terminated, so they
+The `spark-ec2` script also supports pausing a cluster. In this case,
+the VMs are stopped but not terminated, so they
 ***lose all data on ephemeral disks*** but keep the data in their
 root partitions and their `persistent-hdfs`. Stopped machines will not
 cost you any EC2 cycles, but ***will*** continue to cost money for EBS
@@ -127,3 +125,24 @@ storage.
 -   To ultimately destroy the cluster and stop consuming EBS space, run
 `./spark-ec2 destroy <cluster-name>` as described in the previous
 section.
+
+Running with a Different AMI
+============================
+
+The `spark-ec2` script figures out the latest Amazon machine image (AMI)
+published by the Spark team by default and launches that. However, you can
+make your own AMI based on this one and add your own preconfigured software
+on it if you'd like. In this case, pass the `--ami` option to the script
+to tell it which AMI to use.
+
+Limitations
+===========
+
+- `spark-ec2` currently only launches machines in the US-East region of EC2.
+  It should not be hard to make it launch VMs in other zones, but you will need
+  to create your own AMIs in them.
+- Support for "cluster compute" nodes is limited -- there's no way to specify a
+  locality group. However, you can launch slave nodes in your `<clusterName>-slaves`
+  group manually and then use `spark-ec2 launch --resume` to start a cluster with
+  them.
+- Support for spot instances is limited.
