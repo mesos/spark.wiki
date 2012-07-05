@@ -8,7 +8,7 @@
     #!/bin/bash
     java -Xmx800M -XX:MaxPermSize=150m -jar $(dirname $0)/sbt-launch-*.jar "$@"
 
-4. In the main spark directory:
+4. To build a Spark application, you need Spark and its dependencies in a single Java archive (JAR) file. Create this JAR in Spark's main directory with sbt as:
     ~/spark$ sbt/sbt assembly
 
 5. create a source file in ~/SparkTest/src/main/scala directory:
