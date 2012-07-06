@@ -36,7 +36,7 @@ Before You Start
 Launching a Cluster
 ===================
 
--   Go into the `ec2` directory in the release of Mesos you downloaded.
+-   Go into the `ec2` directory in the release of Spark you downloaded.
 -   Run
     `./spark-ec2 -k <keypair> -i <key-file> -s <num-slaves> launch <cluster-name>`,
     where `<keypair>` is the name of your EC2 key pair (that you gave it
@@ -74,7 +74,7 @@ permissions on your private key file, you can run `launch` with the
 Running Jobs
 ============
 
--   Go into the `ec2` directory in the release of Mesos you downloaded.
+-   Go into the `ec2` directory in the release of Spark you downloaded.
 -   Run `./spark-ec2 -k <keypair> -i <key-file> login <cluster-name>` to
     SSH into the cluster, where `<keypair>` and `<key-file>` are as
     above. (This is just for convenience; you could also use
@@ -105,7 +105,7 @@ Terminating a Cluster
 them down! Make sure you have copied everything important off the nodes
 before stopping them.***
 
--   Go into the `ec2` directory in the release of Mesos you downloaded.
+-   Go into the `ec2` directory in the release of Spark you downloaded.
 -   Run `./spark-ec2 destroy <cluster-name>`.
 
 Pausing and Restarting Clusters
