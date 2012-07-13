@@ -11,6 +11,7 @@ Here are a few tips to get your contribution in:
 - Follow the style of the existing codebase. Specifically, we use [[standard Scala
   style guide|http://docs.scala-lang.org/style/]], but with the following changes:
   * Maximum line length of 100 characters.
+  * Always import packages using absolute paths (e.g. scala.collection.Map instead of collection.Map).
   * No "infix" syntax for methods other than operators. For example, don't write
     `table containsKey myKey`; write `table.containsKey(myKey)` instead.
 - Add unit tests to your new code. We use [[ScalaTest|http://www.scalatest.org/]] for
