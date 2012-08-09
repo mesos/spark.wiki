@@ -1,3 +1,6 @@
+
+**Note**: Standalone mode is only supported on the dev branch right now.
+
 ## Before you Start
 
 - Download and compile Spark as described in the [README](https://github.com/mesos/spark/wiki).
