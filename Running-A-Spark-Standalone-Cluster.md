@@ -1,4 +1,4 @@
-## Before you start
+## Before you Start
 
 - Download and compile Spark as described in the [README](https://github.com/mesos/spark/wiki).
 - If you wish to use the EC2 Scripts (described below), you must have an Amazon AWS Account and an EC2 key pair.
