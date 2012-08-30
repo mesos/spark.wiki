@@ -41,7 +41,7 @@ Spark uses the Hadoop core library to talk to HDFS and other Hadoop-supported
 storage systems. Because the HDFS protocol has changed in different versions of
 Hadoop, you must build Spark against the same version that your cluster runs.
 You can change the version by setting the `HADOOP_VERSION` variable at the top
-of `project/SparkBuild.scala`, then rebuilding Spark (`sbt/sbt clean compile`).
+of `project/SparkBuild.scala`, then rebuilding Spark (`sbt/sbt clean package`).
 
 # Where to Go from Here
 
