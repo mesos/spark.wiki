@@ -35,7 +35,7 @@ thread, or `local[N]` to run locally with N threads. You should start by using `
 Finally, Spark can be used interactively from a modified version of the Scala interpreter that you can start through
 `./spark-shell`. This is a great way to learn Spark.
 
-# A Note About Hadoop
+# A Note About Hadoop Versions
 
 Spark uses the Hadoop core library to talk to HDFS and other Hadoop-supported
 storage systems. Because the HDFS protocol has changed in different versions of
