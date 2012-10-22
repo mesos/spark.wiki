@@ -14,6 +14,10 @@ The Spark team welcomes contributions in the form of GitHub pull requests. Here 
 - Add new unit tests for your code. We use [ScalaTest](http://www.scalatest.org/) for testing. Just add a new Suite in `core/src/test`, or methods to an existing Suite.
 - If you'd like to report a bug but don't have time to fix it, you can still post it to our [issues page](https://github.com/mesos/spark/issues), or email the [mailing list](http://www.spark-project.org/mailing-lists.html).
 
+# Git Branch Structure
+
+Spark uses the `master` branch of the Git repo for the latest development code, and cuts out release branches (e.g. `branch-0.5`, `branch-0.6` periodically that get stabilized and eventually become releases. Please send your patches and pull requests against `master`, unless you have a bug fix specific to one release branch. We will merge them into the appropriate releases too.
+
 # Licensing of Contributions
 
 Contributions via GitHub pull requests are gladly accepted from their original author. Along with any pull requests, please
