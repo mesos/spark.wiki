@@ -1,5 +1,7 @@
 Spark is a MapReduce-like cluster computing framework designed to support low-latency iterative jobs and interactive use from an interpreter. It is written in [[Scala|http://www.scala-lang.org]], a high-level language for the JVM, and exposes a clean language-integrated syntax that makes it easy to write parallel jobs. Spark runs on top of the [[Apache Mesos|http://incubator.apache.org/mesos/]] cluster manager.
 
+# NOTE: THIS WIKI DOCUMENTS VERSION 0.5.x - FOR CURRENT DOCS SEE: http://spark-project.org/documentation.html
+
 # Downloading
 
 Get the latest Spark release from the Spark website: [[www.spark-project.org/downloads.html|http://www.spark-project.org/downloads.html]].
