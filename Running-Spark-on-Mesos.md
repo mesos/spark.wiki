@@ -1,6 +1,6 @@
-# Running Spark on Mesos
+## NOTE: This guide is for Spark 0.5.x. Find the latest docs on the [Spark website](http://www.spark-project.org/documentation.html)
 
-To run on a cluster, Spark uses the [[Apache Mesos|http://incubator.apache.org/mesos/]] resource manager. Follow the steps below to install Mesos and Spark:
+Spark 0.5 and earlier uses the [[Apache Mesos|http://incubator.apache.org/mesos/]] resource manager to run on clusters. Follow the steps below to install Mesos and Spark:
 
 ### For Spark 0.5:
 
