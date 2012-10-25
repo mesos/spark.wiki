@@ -1,5 +1,7 @@
 ## NOTE: This guide is for Spark 0.5.x. Find the latest docs on the [Spark website](http://www.spark-project.org/documentation.html)
 
+# Introduction
+
 The `spark-ec2` script located in the Spark's `ec2` directory allows you
 to launch, manage and shut down Spark clusters on Amazon EC2. It builds
 on the [Mesos EC2 script](https://github.com/mesos/mesos/wiki/EC2-Scripts)
