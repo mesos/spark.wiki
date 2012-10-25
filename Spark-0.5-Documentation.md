@@ -42,7 +42,7 @@ of `project/SparkBuild.scala`, then rebuilding Spark (`sbt/sbt clean package`).
 # Where to Go from Here
 
 * [[Spark Programming Guide]]: how to get started using Spark, and details on the API
-* [[Running Spark on Amazon EC2]]: scripts that let you launch a cluster on EC2 in about 5 minutes
+* [[Running Spark on Amazon EC2|EC2 Scripts]]: scripts that let you launch a cluster on EC2 in about 5 minutes
 * [[Running Spark on Mesos]]: instructions on how to deploy to a private cluster
 * [[Configuration]]
 * [[Bagel Programming Guide]]: implementation of Google's Pregel on Spark
