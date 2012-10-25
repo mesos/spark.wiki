@@ -46,7 +46,7 @@ git checkout --track origin/pre-protobuf</pre>
 
 # Running on Amazon EC2
 
-If you want to run Spark on Amazon EC2, there's an easy way to launch a cluster with Mesos, Spark, and HDFS pre-configured: the [[EC2 launch scripts|Running-Spark-on-Amazon-EC2]]. This will get you a cluster in about five minutes without any configuration on your part.
+If you want to run Spark on Amazon EC2, there's an easy way to launch a cluster with Mesos, Spark, and HDFS pre-configured: the [[EC2 launch scripts|EC2-Scripts]]. This will get you a cluster in about five minutes without any configuration on your part.
 
 # Running Alongside Hadoop
 
