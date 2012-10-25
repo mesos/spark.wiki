@@ -1,4 +1,4 @@
-## NOTE: This page is for Spark 0.5.*; for current docs, see the [Spark website](http://spark-project.org/documentation.html)
+## NOTE: This page is for Spark 0.5.x; for the latest docs, see the [Spark website](http://spark-project.org/documentation.html)
 
 # Building
 
