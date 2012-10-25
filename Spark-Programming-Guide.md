@@ -1,4 +1,4 @@
-## NOTE: This guide is for Spark 0.5.x. Find the latest documentation on the [Spark website](http://www.spark-project.org/documentation.html)
+## NOTE: This guide is for Spark 0.5.x. Find the latest docs on the [Spark website](http://www.spark-project.org/documentation.html)
 
 # Introduction
 
