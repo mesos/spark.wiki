@@ -10,8 +10,6 @@ You can find the latest Spark documentation at [[www.spark-project.org/documenta
 
 # Community
 
-If you're using Spark or Shark, let us know -- add an entry to the [[Powered By]] page!
-
 To keep up with Spark development or get help, sign up for the [[spark-users mailing list|http://groups.google.com/group/spark-users]].
 
 If you're in the San Francisco Bay Area, there's a regular [Spark meetup](http://www.meetup.com/spark-users/) every few weeks. Come by to meet the developers and other users.
