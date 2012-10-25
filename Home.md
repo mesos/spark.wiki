@@ -11,6 +11,6 @@ To keep up with Spark development or get help, sign up for the [[spark-users mai
 
 If you're in the San Francisco Bay Area, there's a regular [Spark meetup](http://www.meetup.com/spark-users/) every few weeks. Come by to meet the developers and other users.
 
-If you'd like to report an issue or suggest an improvement, post to the [Spark issue tracker](https://spark-project.atlassian.net).
+If you'd like to report an issue or suggest an improvement, post to the [Spark issue tracker](https://spark-project.atlassian.net/browse/SPARK).
 
 If you'd like to contribute code to Spark, read [[how to contribute|Contributing to Spark]].
