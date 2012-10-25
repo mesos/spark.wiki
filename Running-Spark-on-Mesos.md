@@ -1,5 +1,7 @@
 ## NOTE: This guide is for Spark 0.5.x. Find the latest docs on the [Spark website](http://www.spark-project.org/documentation.html)
 
+# Introduction
+
 Spark 0.5 and earlier uses the [[Apache Mesos|http://incubator.apache.org/mesos/]] resource manager to run on clusters. Follow the steps below to install Mesos and Spark:
 
 ### For Spark 0.5:
@@ -42,11 +44,11 @@ git checkout --track origin/pre-protobuf</pre>
 8. To run a Spark job against the cluster, when you create your `SparkContext`, pass the string `master@HOST:5050` as the first parameter, where `HOST` is the machine running your Mesos master. In addition, pass the location of Spark on your nodes as the third parameter, and a list of JAR files containing your JAR's code as the fourth (these will automatically get copied to the workers). For example:
 <pre>new SparkContext("master@HOST:5050", "My Job Name", "/home/user/spark", List("my-job.jar"))</pre>
 
-## Running on Amazon EC2
+# Running on Amazon EC2
 
 If you want to run Spark on Amazon EC2, there's an easy way to launch a cluster with Mesos, Spark, and HDFS pre-configured: the [[EC2 launch scripts|Running-Spark-on-Amazon-EC2]]. This will get you a cluster in about five minutes without any configuration on your part.
 
-## Running Alongside Hadoop
+# Running Alongside Hadoop
 
 You can run Spark and Mesos alongside your existing Hadoop cluster by just launching them as a separate service on the machines. To access Hadoop data from Spark, just use a hdfs:// URL (typically `hdfs://<namenode>:9000/path`, but you can find the right URL on your Hadoop Namenode's web UI).
 
