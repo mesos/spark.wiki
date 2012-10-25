@@ -1,3 +1,5 @@
+## NOTE: This guide is for Spark 0.5.x. Find the latest docs on the [Spark website](http://www.spark-project.org/documentation.html)
+
 This guide describes how to get Spark running on an EC2 cluster. It assumes you have already signed up for Amazon EC2 account on the [[Amazon Web Services site|http://aws.amazon.com/]].
 
 # For Spark 0.5
