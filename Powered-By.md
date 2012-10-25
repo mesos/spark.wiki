@@ -1,3 +1,5 @@
+# Powered By Spark and Shark
+
 If you're using Spark, let us know. Add an entry to the page below.
 
 ### UC Berkeley AMP Lab
