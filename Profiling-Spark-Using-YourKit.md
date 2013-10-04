@@ -1,3 +1,6 @@
+This page has been moved to the Apache Spark confluence wiki: https://cwiki.apache.org/confluence/display/SPARK/Wiki+Homepage
+
+
 Here are instructions on profiling Spark applications using [YourKit Java Profiler](http://www.yourkit.com/java/profiler/index.jsp).
 
 ## On Spark EC2 images
